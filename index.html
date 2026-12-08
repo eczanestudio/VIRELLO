@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homestay Raisya · Tempahan VIRELLO</title>
+  <meta name="description" content="Tempah Homestay Raisya secara terus. Tanpa perlu daftar akaun. Bayaran melalui DuitNow QR.">
+  <meta name="theme-color" content="#1e1b18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body class="site">
+
+  <div class="demo-ribbon" role="note">
+    <strong>MOD DEMO</strong> · Data disimpan dalam pelayar ini sahaja · Bukan tempahan sebenar
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark" aria-label="Homestay Raisya — kembali ke atas">
+        <span class="wordmark-name" data-bind="propName">Homestay Raisya</span>
+        <span class="wordmark-sub">Penginapan seluruh rumah</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#kemudahan">Kemudahan</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#tempah">Ketersediaan</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#faq">Soalan Lazim</a>
+        <a href="#hubungi">Hubungi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-gold btn-sm desktop-only" href="#tempah">Tempah Sekarang</a>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Buka menu">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media" role="img" aria-label="Gambar utama penginapan (placeholder)">
+        <span class="hero-media-note">Gambar utama · akan dimuat naik melalui Cloudinary</span>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Penginapan seluruh rumah · Malaysia</p>
+        <h1 id="heroTitle" data-bind="propName">Homestay Raisya</h1>
+        <p class="hero-lead" data-bind="heroLead">Ruang persendirian untuk keluarga dan rombongan. Tempah terus tanpa perlu daftar akaun.</p>
+
+        <div class="hero-actions">
+          <a href="#tempah" class="btn btn-gold btn-lg">Tempah Penginapan</a>
+          <a href="#galeri" class="btn btn-lg btn-hero-ghost">Lihat Galeri</a>
+        </div>
+
+        <form class="hero-search" id="heroSearch" aria-label="Semak ketersediaan ringkas">
+          <label class="hs-field">
+            <span>Check-in</span>
+            <input type="date" name="checkIn" required>
+          </label>
+          <label class="hs-field">
+            <span>Check-out</span>
+            <input type="date" name="checkOut" required>
+          </label>
+          <label class="hs-field">
+            <span>Tetamu</span>
+            <input type="number" name="guests" min="1" value="2" inputmode="numeric">
+          </label>
+          <button class="btn btn-gold btn-lg" type="submit">Semak Ketersediaan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+    <section class="section" id="tentang" aria-labelledby="tentangTitle">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Tentang penginapan</p>
+          <h2 id="tentangTitle">Rumah yang sepenuhnya milik anda</h2>
+          <div class="prose" data-bind="description">
+            <p class="placeholder-text">Penerangan penginapan belum diisi oleh pemilik.</p>
+          </div>
+        </div>
+        <dl class="facts" id="propFacts" aria-label="Maklumat penginapan"></dl>
+      </div>
+    </section>
+
+    <!-- ================= KEMUDAHAN ================= -->
+    <section class="section section-sand" id="kemudahan" aria-labelledby="kemudahanTitle">
+      <div class="container">
+        <p class="eyebrow">Kemudahan</p>
+        <h2 id="kemudahanTitle">Apa yang disediakan</h2>
+        <ul class="facility-grid" id="facilityGrid"></ul>
+      </div>
+    </section>
+
+    <!-- ================= GALERI ================= -->
+    <section class="section" id="galeri" aria-labelledby="galeriTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Galeri</p>
+            <h2 id="galeriTitle">Lihat sekeliling rumah</h2>
+          </div>
+          <div class="chips" id="galleryFilters" role="group" aria-label="Tapis mengikut kategori"></div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= KETERSEDIAAN & TEMPAHAN ================= -->
+    <section class="section section-sand" id="tempah" aria-labelledby="tempahTitle">
+      <div class="container">
+        <p class="eyebrow">Ketersediaan &amp; tempahan</p>
+        <h2 id="tempahTitle">Pilih tarikh anda</h2>
+        <p class="muted lead">Klik tarikh <strong>check-in</strong> dan kemudian tarikh <strong>check-out</strong> pada kalendar. Malam penginapan ialah malam sebelum check-out.</p>
+
+        <div class="booking-layout">
+          <!-- Kalendar -->
+          <div class="card calendar-card">
+            <div class="cal-toolbar">
+              <button class="icon-btn" type="button" id="calPrev" aria-label="Bulan sebelumnya">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <h3 class="cal-title" id="calTitle" aria-live="polite"></h3>
+              <button class="icon-btn" type="button" id="calNext" aria-label="Bulan seterusnya">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="cal-months" id="calMonths"></div>
+            <div class="legend cal-legend">
+              <span><i class="swatch sw-avail"></i>Tersedia</span>
+              <span><i class="swatch sw-booked"></i>Ditempah</span>
+              <span><i class="swatch sw-hold"></i>Tahanan</span>
+              <span><i class="swatch sw-block"></i>Disekat</span>
+              <span><i class="swatch sw-sel"></i>Dipilih</span>
+            </div>
+            <p class="small muted cal-note">Status merujuk kepada malam penginapan. Tarikh check-out tidak dikira sebagai malam yang diduduki.</p>
+          </div>
+
+          <!-- Borang -->
+          <div class="card booking-card">
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="field" id="fld-checkIn">
+                  <label for="bkCheckIn">Check-in</label>
+                  <input type="date" id="bkCheckIn" name="checkIn" required>
+                  <span class="err" data-err="checkIn"></span>
+                </div>
+                <div class="field" id="fld-checkOut">
+                  <label for="bkCheckOut">Check-out</label>
+                  <input type="date" id="bkCheckOut" name="checkOut" required>
+                  <span class="err" data-err="checkOut"></span>
+                </div>
+                <div class="field" id="fld-adults">
+                  <label for="bkAdults">Dewasa</label>
+                  <input type="number" id="bkAdults" name="adults" min="1" value="2" inputmode="numeric" required>
+                  <span class="err" data-err="adults"></span>
+                </div>
+                <div class="field" id="fld-children">
+                  <label for="bkChildren">Kanak-kanak</label>
+                  <input type="number" id="bkChildren" name="children" min="0" value="0" inputmode="numeric">
+                  <span class="err" data-err="children"></span>
+                </div>
+              </div>
+
+              <div class="form-msg hidden" id="formMsg" role="alert"></div>
+
+              <div class="form-actions form-actions-left">
+                <button class="btn btn-primary" type="button" id="btnQuote">Semak Harga</button>
+                <button class="btn btn-ghost" type="button" id="btnClearDates">Kosongkan</button>
+              </div>
+
+              <!-- Ringkasan harga -->
+              <div class="quote hidden" id="quoteBox" aria-live="polite">
+                <div class="quote-head">
+                  <h3>Ringkasan harga</h3>
+                  <span class="badge badge-demo hidden" id="quoteDemo">Kadar DEMO</span>
+                </div>
+                <div class="table-wrap quote-table">
+                  <table>
+                    <thead><tr><th>Malam</th><th>Kategori</th><th class="num">Kadar</th></tr></thead>
+                    <tbody id="quoteNights"></tbody>
+                  </table>
+                </div>
+                <dl class="quote-totals" id="quoteTotals"></dl>
+                <p class="small muted">Harga dikira setiap malam. Semakan akhir dan tahanan 10 minit dibuat oleh sistem.</p>
+              </div>
+
+              <!-- Maklumat tetamu -->
+              <fieldset class="guest-fields" id="guestFields" disabled>
+                <legend>Maklumat tetamu</legend>
+                <div class="form-grid">
+                  <div class="field span-2" id="fld-name">
+                    <label for="bkName">Nama penuh</label>
+                    <input type="text" id="bkName" name="name" autocomplete="name" placeholder="Seperti dalam kad pengenalan">
+                    <span class="err" data-err="name"></span>
+                  </div>
+                  <div class="field" id="fld-phone">
+                    <label for="bkPhone">Nombor telefon</label>
+                    <input type="tel" id="bkPhone" name="phone" autocomplete="tel" placeholder="012-3456789" inputmode="tel">
+                    <span class="err" data-err="phone"></span>
+                  </div>
+                  <div class="field" id="fld-email">
+                    <label for="bkEmail">E-mel</label>
+                    <input type="email" id="bkEmail" name="email" autocomplete="email" placeholder="nama@contoh.com">
+                    <span class="err" data-err="email"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="bkRequests">Permintaan khas <span class="muted">(pilihan)</span></label>
+                    <textarea id="bkRequests" name="requests" maxlength="500" placeholder="Contoh: check-in lewat sedikit"></textarea>
+                  </div>
+                  <div class="field span-2">
+                    <label for="bkPromo">Kod promo <span class="tag-placeholder">Phase 3</span></label>
+                    <input type="text" id="bkPromo" name="promo" disabled placeholder="Belum diaktifkan">
+                  </div>
+                </div>
+                <label class="check" id="fld-terms">
+                  <input type="checkbox" id="bkTerms" name="terms">
+                  <span>Saya bersetuju dengan <a href="#" data-policy="terms">terma &amp; syarat</a> dan <a href="#" data-policy="privacy">dasar privasi</a>, serta membenarkan pemprosesan data peribadi saya untuk tempahan ini.</span>
+                </label>
+                <span class="err block-err" data-err="terms"></span>
+                <label class="check">
+                  <input type="checkbox" id="bkWa" name="whatsapp" checked>
+                  <span>Saya bersetuju menerima mesej WhatsApp berkaitan tempahan ini (pengesahan, peringatan, arahan check-in).</span>
+                </label>
+              </fieldset>
+
+              <div class="form-actions">
+                <button class="btn btn-gold btn-lg btn-block" type="submit" id="btnHold" disabled>Tahan Tarikh (10 minit)</button>
+              </div>
+              <p class="small muted center">Tahanan hanya memegang tarikh. Tempahan disahkan selepas pembayaran disemak.</p>
+            </form>
+
+            <!-- Pembayaran -->
+            <section class="payment hidden" id="paymentBox" aria-labelledby="payTitle" tabindex="-1">
+              <div class="pay-head">
+                <h3 id="payTitle">Pembayaran</h3>
+                <div class="countdown" id="countdown" role="timer" aria-live="off"><span id="cdText">10:00</span></div>
+              </div>
+              <p class="small" id="payRef"></p>
+
+              <div class="alert alert-warn hidden" id="expiredBox">
+                <span>Tempoh tahanan 10 minit telah tamat. Sila buat tempahan semula.</span>
+              </div>
+
+              <div id="payBody">
+                <fieldset class="plan-fields">
+                  <legend>Pelan bayaran</legend>
+                  <label class="plan-option">
+                    <input type="radio" name="plan" value="full" checked>
+                    <span><strong>Bayar penuh</strong><br><span class="muted small" id="planFullAmt"></span></span>
+                  </label>
+                  <label class="plan-option" id="planDepositWrap">
+                    <input type="radio" name="plan" value="deposit">
+                    <span><strong>Deposit</strong><br><span class="muted small" id="planDepositAmt"></span></span>
+                  </label>
+                </fieldset>
+
+                <div class="duitnow">
+                  <div class="duitnow-qr" id="duitnowQr"></div>
+                  <div>
+                    <p class="label">DuitNow QR</p>
+                    <dl class="kv small" id="bankInfo"></dl>
+                    <p class="small muted" id="payInstr"></p>
+                  </div>
+                </div>
+
+                <form id="proofForm" class="proof-form" novalidate>
+                  <h4>Muat naik bukti pembayaran</h4>
+                  <div class="form-grid">
+                    <div class="field" id="fld-proofAmount">
+                      <label for="pfAmount">Jumlah dibayar (RM)</label>
+                      <input type="number" id="pfAmount" name="amount" step="0.01" min="0.01" inputmode="decimal" required>
+                      <span class="err" data-err="proofAmount"></span>
+                    </div>
+                    <div class="field" id="fld-proofDate">
+                      <label for="pfDate">Tarikh bayaran</label>
+                      <input type="date" id="pfDate" name="paidDate" required>
+                      <span class="err" data-err="proofDate"></span>
+                    </div>
+                    <div class="field span-2" id="fld-proofFile">
+                      <label for="pfFile">Resit / tangkapan skrin (JPG, PNG atau PDF, maks 5MB)</label>
+                      <input type="file" id="pfFile" name="file" accept="image/jpeg,image/png,application/pdf">
+                      <span class="err" data-err="proofFile"></span>
+                    </div>
+                    <div class="field span-2">
+                      <label for="pfNote">Nota <span class="muted">(pilihan)</span></label>
+                      <input type="text" id="pfNote" name="note" maxlength="200">
+                    </div>
+                  </div>
+                  <p class="small muted">Muat naik bukti <strong>tidak</strong> mengesahkan pembayaran secara automatik. Pihak pengurusan akan menyemak bukti dan mengesahkan tempahan anda secara manual.</p>
+                  <div class="form-actions">
+                    <button class="btn btn-primary btn-lg" type="submit" id="btnProof">Hantar Bukti Pembayaran</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="alert alert-ok hidden" id="proofDone" role="status">
+                <span>Bukti pembayaran anda telah diterima dan sedang menunggu semakan. Tempahan belum disahkan.</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOKASI ================= -->
+    <section class="section" id="lokasi" aria-labelledby="lokasiTitle">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Lokasi</p>
+          <h2 id="lokasiTitle">Cara ke sini</h2>
+          <div id="locationBox"></div>
+        </div>
+        <div class="map-box" id="mapBox"></div>
+      </div>
+    </section>
+
+    <!-- ================= ULASAN ================= -->
+    <section class="section section-sand" id="ulasan" aria-labelledby="ulasanTitle">
+      <div class="container">
+        <p class="eyebrow">Ulasan tetamu</p>
+        <h2 id="ulasanTitle">Kata tetamu kami</h2>
+        <div class="reviews-grid" id="reviewsList"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="container narrow">
+        <p class="eyebrow">Soalan lazim</p>
+        <h2 id="faqTitle">Maklumat yang sering ditanya</h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ================= HUBUNGI ================= -->
+    <section class="section section-ink" id="hubungi" aria-labelledby="hubungiTitle">
+      <div class="container split">
+        <div>
+          <p class="eyebrow eyebrow-light">Hubungi kami</p>
+          <h2 id="hubungiTitle">Ada soalan? Hubungi kami</h2>
+          <p class="lead-light">Kami sedia membantu sebelum dan semasa penginapan anda.</p>
+          <div class="contact-actions" id="contactBox"></div>
+        </div>
+        <div class="contact-card">
+          <h3>Maklumat hubungan</h3>
+          <dl class="kv kv-light" id="contactInfo"></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="wordmark-name">Homestay Raisya</p>
+        <p class="small muted">Dikuasakan oleh <strong>VIRELLO</strong> · Manage Smarter. Host Better.</p>
+      </div>
+      <nav class="footer-links" aria-label="Pautan dasar">
+        <a href="#" data-policy="privacy">Dasar Privasi</a>
+        <a href="#" data-policy="terms">Terma &amp; Syarat</a>
+        <a href="#" data-policy="cancellation">Dasar Pembatalan</a>
+        <a href="#" data-policy="houseRules">Peraturan Rumah</a>
+      </nav>
+      <p class="small muted copy">© <span id="year"></span> Homestay Raisya. Semua hak terpelihara.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Paparan gambar">
+    <button class="icon-btn lb-close" type="button" id="lbClose" aria-label="Tutup">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="icon-btn lb-nav lb-prev" type="button" id="lbPrev" aria-label="Gambar sebelumnya">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <div class="lb-media" id="lbMedia"></div>
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="icon-btn lb-nav lb-next" type="button" id="lbNext" aria-label="Gambar seterusnya">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/booking-engine.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

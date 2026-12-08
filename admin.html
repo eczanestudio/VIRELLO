@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIRELLO Control · Homestay Raisya</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e1b18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <div class="demo-ribbon" role="note"><strong>MOD DEMO</strong> · Virello Control · data dalam LocalStorage sahaja · Auth Firebase belum disambung (Phase 2)</div>
+
+  <!-- ============ LOG MASUK (DEMO) ============ -->
+  <main class="login-view" id="loginView">
+    <div class="login-card card">
+      <div class="login-brand">
+        <span class="login-mark">VIRELLO</span>
+        <span class="login-tag">Control · Manage Smarter. Host Better.</span>
+      </div>
+      <h1 class="login-title">Log masuk pentadbir</h1>
+      <p class="muted small">Tiada pendaftaran awam. Akaun staf dicipta oleh pentadbir.</p>
+
+      <div class="alert alert-warn small" role="note">
+        <span>Mod demo: kelayakan ini hanya untuk ujian dan bukan keselamatan sebenar. Firebase Authentication akan menggantikannya pada Phase 2.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="fld-email">
+          <label for="loginEmail">E-mel</label>
+          <input type="email" id="loginEmail" autocomplete="username" required>
+          <span class="err" data-err="email"></span>
+        </div>
+        <div class="field" id="fld-password">
+          <label for="loginPass">Kata laluan</label>
+          <input type="password" id="loginPass" autocomplete="current-password" required>
+          <span class="err" data-err="password"></span>
+        </div>
+        <div class="form-msg hidden" id="loginMsg" role="alert"></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log masuk</button>
+      </form>
+      <p class="small muted center login-hint">Demo: <code>admin@virello.demo</code> / <code>demo1234</code></p>
+      <p class="small center"><a href="index.html">← Kembali ke laman tempahan</a></p>
+    </div>
+  </main>
+
+  <!-- ============ APLIKASI ============ -->
+  <div class="app hidden" id="appView">
+    <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi pentadbir">
+      <div class="sb-head">
+        <a class="sb-brand" href="#/overview">
+          <span class="sb-mark">VIRELLO</span>
+          <span class="sb-sub">Control</span>
+        </a>
+        <button class="icon-btn sb-close" type="button" id="sbClose" aria-label="Tutup menu">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sb-property">
+        <span class="sb-prop-label">Hartanah</span>
+        <strong id="sbPropName">Homestay Raisya</strong>
+      </div>
+
+      <nav class="sb-nav" id="sbNav"></nav>
+
+      <div class="sb-foot">
+        <div class="sb-user">
+          <span class="sb-avatar" id="sbAvatar">A</span>
+          <div class="sb-user-text"><span id="sbUser">Admin</span><small>Owner/Admin · demo</small></div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" type="button" id="logoutBtn">Log keluar</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Ringkasan</h1>
+          <p class="small muted" id="pageSub"></p>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-demo">DEMO</span>
+          <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Lihat laman tetamu</a>
+        </div>
+      </header>
+
+      <main class="content" id="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/booking-engine.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
