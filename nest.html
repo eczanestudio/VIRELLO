@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page for NEST, a boutique homestay brand. Dark, elegant hotel-style website with a full-screen hero, booking bar for check-in, check-out and guests, rooms, facilities, reviews and newsletter. Resembles a luxury aparthotel website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <style>
 :root{
   --gold:#C5A47E; --ivory:#F8F6F1; --green:#141518;
@@ -389,13 +390,31 @@ body{background:var(--bg)}
 .nav.stuck .sub{top:calc(100% + 14px)}
 body.has-stuck .subnav{top:var(--navh,70px)}
 @media (max-width:1024px){.nav.stuck{padding:10px 20px}}
+
+/* ---------- FONT AWESOME ---------- */
+.menu > li > a .fa-chevron-down{font-size:9px}
+.field .val .fa-chevron-down{font-size:10px;opacity:.7}
+.cal-ico{font-size:26px;color:#E2B887;width:auto;height:auto}
+.cal-nav i,.cal-x i{font-size:16px}
+.cal-x i{font-size:22px}
+.st i,.bed i,.am-i i,.rl2 i{color:#E2B887}
+.st i{font-size:24px}.bed i{font-size:26px}
+.am-i i{width:28px;text-align:center;font-size:19px;flex:none}
+.rl2 i{width:26px;text-align:center;font-size:19px;padding-top:2px;flex:none}
+.social a i{font-size:15px;color:#fff;transition:.3s}.social a:hover i{color:var(--gold)}
+.email button i{font-size:15px}
+.pay{align-items:center}.pay i{font-size:30px;color:#fff}
+.to-top i{font-size:13px}
+.lb .nv i{font-size:18px}.lb .x i{font-size:26px}
+.pin i.fas{font-size:44px;color:#E2B887;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.st5 i,.rating .fa-star,.stars-g i{color:#E2B887;font-size:12px;margin-right:2px}
 </style>
 </head>
 <body>
 
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
-  <button class="close" data-close aria-label="Tutup">&times;</button>
+  <button class="close" data-close aria-label="Tutup"><i class="fas fa-times"></i></button>
   <a href="nest.html">Home</a><a href="accommodation.html">Accommodation</a><a href="explore.html">Explore</a>
   <p>1250 West 6th Ave, New York, NY 10036, United States<br>Tel: +1 212 555 6688<br>booking@nest.com</p>
 </aside>
@@ -415,9 +434,9 @@ body.has-stuck .subnav{top:var(--navh,70px)}
       <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span></button>
       <ul class="menu">
         <li class="active"><a href="nest.html">Home</a></li>
-        <li><a href="accommodation.html">Accommodation <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+        <li><a href="accommodation.html">Accommodation <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           <div class="sub"><a href="accommodation.html#overview">Overview</a><a href="accommodation.html#gallery">Gallery</a><a href="accommodation.html#amenities">Amenities</a><a href="accommodation.html#availability">Availability &amp; Rates</a><a href="accommodation.html#rules">House Rules</a><a href="accommodation.html#location">Location</a><a href="accommodation.html#reviews">Reviews</a></div></li>
-        <li><a href="explore.html">Explore <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+        <li><a href="explore.html">Explore <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           <div class="sub"><a href="explore.html">All Places</a><a href="explore.html#culture">Arts &amp; Culture</a><a href="explore.html#food">Food &amp; Dining</a><a href="explore.html#nature">Nature &amp; Outdoor</a><a href="explore.html#night">Nightlife</a></div></li>
       </ul>
     </div>
@@ -438,17 +457,17 @@ body.has-stuck .subnav{top:var(--navh,70px)}
     <form class="booking" id="booking">
       <label class="field">
         <span class="lbl" data-i18n="in">Check In</span>
-        <span class="val"><span id="inTxt"></span><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff"/></svg></span>
+        <span class="val"><span id="inTxt"></span><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
         <input type="hidden" id="checkin">
       </label>
       <label class="field">
         <span class="lbl" data-i18n="out">Check Out</span>
-        <span class="val"><span id="outTxt"></span><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff"/></svg></span>
+        <span class="val"><span id="outTxt"></span><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
         <input type="hidden" id="checkout">
       </label>
       <div class="field" id="guestsField">
         <span class="lbl" data-i18n="guests">Guests</span>
-        <span class="val"><span id="guestTxt"></span><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff"/></svg></span>
+        <span class="val"><span id="guestTxt"></span><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
         <div class="guests-pop" id="guestsPop">
           <div class="g-title" data-i18n="guests">Guests</div>
           <div class="g-row"><div><span data-i18n="adults">Adults</span><small data-i18n="adultsH">Age 13+</small></div><div class="g-ctrl"><button type="button" data-g="adults" data-d="-1">−</button><span id="adultsN">1</span><button type="button" data-g="adults" data-d="1">+</button></div></div>
@@ -463,7 +482,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 
 <div class="cal-ov" id="calOv" aria-hidden="true">
   <div class="cal" role="dialog" aria-modal="true" aria-label="Select dates">
-    <button class="cal-x" id="calX" aria-label="Close">&times;</button>
+    <button class="cal-x" id="calX" aria-label="Close"><i class="fas fa-times"></i></button>
     <div class="cal-top">
       <div class="cal-f" data-f="in"><span data-i18n="in">Check In</span><b id="calIn">—</b></div>
       <div class="cal-f" data-f="out"><span data-i18n="out">Check Out</span><b id="calOut">—</b></div>
@@ -526,7 +545,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
   const dmy = d => d ? `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}` : "—";
   const M = { en:["January","February","March","April","May","June","July","August","September","October","November","December"], bm:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"] };
   const D = { en:["MON","TUE","WED","THU","FRI","SAT","SUN"], bm:["ISN","SEL","RAB","KHA","JUM","SAB","AHD"] };
-  const ICO = '<svg class="cal-ico" viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="2"/><path d="M4 12h22M10 3v6M20 3v6M9 16h2M14 16h2M19 16h2M9 21h2M14 21h2M19 21h2"/></svg>';
+  const ICO = '<i class="far fa-calendar-alt cal-ico" aria-hidden="true"></i>';
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   /* Contoh data: tarikh penuh ditempah & cuti umum (akan diganti dengan data sistem NEST) */
   const BOOKED = new Set([5, 6, 7, 15, 16, 24, 25, 26, 33, 41, 42].map(n => ymd(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n))));
@@ -544,8 +563,8 @@ body.has-stuck .subnav{top:var(--navh,70px)}
     for (let k = 0; k < 2; k++) {
       const m = new Date(cal.view.getFullYear(), cal.view.getMonth() + k, 1);
       const nav = k === 0
-        ? `<button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month" ${cal.view <= new Date(t0.getFullYear(), t0.getMonth(), 1) ? "disabled" : ""}>&#8249;</button>`
-        : `<button type="button" class="cal-nav" data-nav="1" aria-label="Next month">&#8250;</button>`;
+        ? `<button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month" ${cal.view <= new Date(t0.getFullYear(), t0.getMonth(), 1) ? "disabled" : ""}><i class="fas fa-chevron-left"></i></button>`
+        : `<button type="button" class="cal-nav" data-nav="1" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>`;
       h += `<div class="cal-m"><div class="cal-head">${nav}${ICO}<div class="ttl">${M[L][m.getMonth()]}<b>${m.getFullYear()}</b></div></div><div class="cal-grid">`;
       h += D[L].map(d => `<div class="cal-dow">${d}</div>`).join("");
       const off = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();

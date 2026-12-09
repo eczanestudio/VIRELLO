@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Local activities page for NEST homestay with filterable cards for culture, nature, dining and nightlife around the neighbourhood.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <style>
 :root{
   --gold:#C5A47E; --ivory:#F8F6F1; --green:#141518;
@@ -322,13 +323,31 @@ body{background:var(--bg)}
 .nav.stuck .sub{top:calc(100% + 14px)}
 body.has-stuck .subnav{top:var(--navh,70px)}
 @media (max-width:1024px){.nav.stuck{padding:10px 20px}}
+
+/* ---------- FONT AWESOME ---------- */
+.menu > li > a .fa-chevron-down{font-size:9px}
+.field .val .fa-chevron-down{font-size:10px;opacity:.7}
+.cal-ico{font-size:26px;color:#E2B887;width:auto;height:auto}
+.cal-nav i,.cal-x i{font-size:16px}
+.cal-x i{font-size:22px}
+.st i,.bed i,.am-i i,.rl2 i{color:#E2B887}
+.st i{font-size:24px}.bed i{font-size:26px}
+.am-i i{width:28px;text-align:center;font-size:19px;flex:none}
+.rl2 i{width:26px;text-align:center;font-size:19px;padding-top:2px;flex:none}
+.social a i{font-size:15px;color:#fff;transition:.3s}.social a:hover i{color:var(--gold)}
+.email button i{font-size:15px}
+.pay{align-items:center}.pay i{font-size:30px;color:#fff}
+.to-top i{font-size:13px}
+.lb .nv i{font-size:18px}.lb .x i{font-size:26px}
+.pin i.fas{font-size:44px;color:#E2B887;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.st5 i,.rating .fa-star,.stars-g i{color:#E2B887;font-size:12px;margin-right:2px}
 </style>
 </head>
 <body>
 
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
-  <button class="close" data-close aria-label="Tutup">&times;</button>
+  <button class="close" data-close aria-label="Tutup"><i class="fas fa-times"></i></button>
   <a href="nest.html">Home</a><a href="accommodation.html">Accommodation</a><a href="explore.html">Explore</a>
   <p>1250 West 6th Ave, New York, NY 10036, United States<br>Tel: +1 212 555 6688<br>booking@nest.com</p>
 </aside>
@@ -348,9 +367,9 @@ body.has-stuck .subnav{top:var(--navh,70px)}
       <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span></button>
       <ul class="menu">
         <li><a href="nest.html">Home</a></li>
-        <li><a href="accommodation.html">Accommodation <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+        <li><a href="accommodation.html">Accommodation <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           <div class="sub"><a href="accommodation.html#overview">Overview</a><a href="accommodation.html#gallery">Gallery</a><a href="accommodation.html#amenities">Amenities</a><a href="accommodation.html#availability">Availability &amp; Rates</a><a href="accommodation.html#rules">House Rules</a><a href="accommodation.html#location">Location</a><a href="accommodation.html#reviews">Reviews</a></div></li>
-        <li class="active"><a href="explore.html">Explore <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+        <li class="active"><a href="explore.html">Explore <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           <div class="sub"><a href="explore.html">All Places</a><a href="explore.html#culture">Arts &amp; Culture</a><a href="explore.html#food">Food &amp; Dining</a><a href="explore.html#nature">Nature &amp; Outdoor</a><a href="explore.html#night">Nightlife</a></div></li>
       </ul>
     </div>
@@ -394,7 +413,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
   <div class="inner">
     <div class="reveal"><p class="kicker">Stay Tuned With Nest</p><h3 class="h3">Sign up for our newsletter to receive our news, deals and special offers.</h3></div>
     <form id="newsForm" class="reveal">
-      <div class="email"><input type="email" id="newsEmail" placeholder="Your Email Address" required><button type="submit">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+      <div class="email"><input type="email" id="newsEmail" placeholder="Your Email Address" required><button type="submit">Subscribe <i class="far fa-paper-plane" aria-hidden="true"></i></button></div>
       <label class="agree"><input type="checkbox" id="newsAgree"> I agree to the Privacy Policy</label>
     </form>
   </div>
@@ -403,17 +422,17 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 <footer class="footer">
   <div class="inner">
     <span>© Copyright Nest Homestay Management Platform.</span>
-    <div class="pay"><span>PayPal</span><span>Master</span><span>VISA</span><span>stripe</span></div>
+    <div class="pay"><i class="fab fa-cc-paypal" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-stripe" aria-hidden="true"></i></div>
     <div class="social">Stay Connected:
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-3.3 0-4 2.4-4 4v3H7v4h3v11h4V12h3.4l.6-4z"/></svg></a>
-      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 3.9H5.1z"/></svg></a>
-      <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-4 21.2c-.1-.9-.2-2.3 0-3.3l1.4-5.8s-.4-.7-.4-1.8c0-1.7 1-3 2.2-3 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.8-2.3 3.8-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.6-5.4 5.2 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.4c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.8 2.7-7.2 7.9-7.2 4.1 0 7.3 2.9 7.3 6.9 0 4.1-2.6 7.4-6.2 7.4-1.2 0-2.4-.6-2.7-1.4l-.8 2.8c-.3 1-1 2.3-1.5 3.1A11 11 0 1 0 12 1z"/></svg></a>
-      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2-2.1C19.2 4.6 12 4.6 12 4.6s-7.2 0-9 .5a3 3 0 0 0-2 2.1C.5 9 .5 12 .5 12s0 3 .5 4.8a3 3 0 0 0 2 2.1c1.8.5 9 .5 9 .5s7.2 0 9-.5a3 3 0 0 0 2-2.1c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8zM9.7 15.5v-7l6 3.5z"/></svg></a>
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.5a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="#" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p" aria-hidden="true"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
     </div>
   </div>
 </footer>
-<button class="to-top" id="toTop" aria-label="Ke atas"><svg viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></button>
+<button class="to-top" id="toTop" aria-label="Ke atas"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
 
 <div class="toast" id="toast"></div>
 
