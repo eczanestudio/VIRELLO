@@ -625,8 +625,8 @@ body.no-sticky{--navh:0px}
       <p class="kicker">Availability &amp; Rates</p>
       <h2 class="h3">Choose your dates</h2>
       <div class="rates">
-        <div class="rt"><span>Weekday</span><b>RM 450</b><small>Sun – Thu, per night</small></div>
-        <div class="rt"><span>Weekend</span><b>RM 550</b><small>Fri – Sat, per night</small></div>
+        <div class="rt"><span>Weekday</span><b>RM 450</b><small>Mon – Thu, per night</small></div>
+        <div class="rt"><span>Weekend</span><b>RM 550</b><small>Fri – Sun, per night</small></div>
         <div class="rt"><span>Public &amp; school holidays</span><b>RM 650</b><small>Per night · min. 2 nights</small></div>
       </div>
       <div class="fees"><span>Cleaning fee <b>RM 80</b> / stay</span><span>Security deposit <b>RM 200</b> (refundable)</span><span>Extra mattress <b>Free</b></span></div>
@@ -634,7 +634,7 @@ body.no-sticky{--navh:0px}
         <div class="cal-legend">
           <span><i class="lg-av"></i><em>Available</em></span>
           <span><i class="lg-hol"></i><em>Public holiday</em></span>
-          <span><i class="lg-bk"></i><em>Fully booked</em></span>
+          <span><i class="lg-bk"></i><em>Booked</em></span>
           <span><i class="lg-na"></i><em>Unavailable</em></span>
         </div>
       </div>
@@ -736,7 +736,7 @@ body.no-sticky{--navh:0px}
       <span><i class="lg-av"></i><em data-i18n="lgAv">Available</em></span>
       <span><i class="lg-stay"></i><em data-i18n="lgStay">Selected dates</em></span>
       <span><i class="lg-hol"></i><em data-i18n="lgHol">Public holiday</em></span>
-      <span><i class="lg-bk"></i><em data-i18n="lgBk">Fully booked</em></span>
+      <span><i class="lg-bk"></i><em data-i18n="lgBk">Booked</em></span>
       <span><i class="lg-na"></i><em data-i18n="lgNa">Unavailable</em></span>
     </div>
     <div class="cal-foot"><span id="calNights"></span><button type="button" class="cal-done" id="calDone" data-i18n="done">Done</button></div>
@@ -756,8 +756,8 @@ body.no-sticky{--navh:0px}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",noCharge:"You won't be charged yet",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",noCharge:"Anda belum dicaj lagi",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",noCharge:"You won't be charged yet",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Booked",lgNa:"Unavailable",clash:"Your stay includes booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",noCharge:"Anda belum dicaj lagi",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang telah ditempah. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
@@ -966,7 +966,7 @@ body.no-sticky{--navh:0px}
 {
   const N = window.NEST, $ = s => document.querySelector(s);
   const RATE = { wd: 450, we: 550, hol: 650 }, CLEAN = 80, DEP = 200;
-  const kind = d => N.HOL[N.ymd(d)] ? "hol" : ([5, 6].includes(d.getDay()) ? "we" : "wd");
+  const kind = d => N.HOL[N.ymd(d)] ? "hol" : ([5, 6, 0].includes(d.getDay()) ? "we" : "wd");
   const rm = n => "RM " + n.toLocaleString("en-MY");
   const LBL = { en: { wd: "Weekday", we: "Weekend", hol: "Holiday", n: "night", ns: "nights", clean: "Cleaning fee", tot: "Total", dep: "Refundable deposit (paid on arrival)", per: "per night" },
                 bm: { wd: "Hari biasa", we: "Hujung minggu", hol: "Cuti", n: "malam", ns: "malam", clean: "Caj pembersihan", tot: "Jumlah", dep: "Deposit (dipulangkan, bayar semasa tiba)", per: "semalam" } };

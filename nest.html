@@ -502,7 +502,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
       <span><i class="lg-av"></i><em data-i18n="lgAv">Available</em></span>
       <span><i class="lg-stay"></i><em data-i18n="lgStay">Selected dates</em></span>
       <span><i class="lg-hol"></i><em data-i18n="lgHol">Public holiday</em></span>
-      <span><i class="lg-bk"></i><em data-i18n="lgBk">Fully booked</em></span>
+      <span><i class="lg-bk"></i><em data-i18n="lgBk">Booked</em></span>
       <span><i class="lg-na"></i><em data-i18n="lgNa">Unavailable</em></span>
     </div>
     <div class="cal-foot"><span id="calNights"></span><button type="button" class="cal-done" id="calDone" data-i18n="done">Done</button></div>
@@ -522,8 +522,8 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Booked",lgNa:"Unavailable",clash:"Your stay includes booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang telah ditempah. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
