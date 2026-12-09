@@ -233,6 +233,82 @@ body{background:var(--bg)}
 .r-card:hover .r-more{max-height:30px;opacity:1;margin-top:16px}
 .r-all{margin-top:56px}
 @media (max-width:1024px){.r-grid{grid-template-columns:1fr}.r-more{max-height:30px;opacity:1;margin-top:14px}}
+
+/* ---------- INNER PAGES ---------- */
+.hero.page{min-height:78vh}
+.hero.page .content{padding-bottom:90px}
+.hero.page h1{margin:22px 0 18px}
+.hero.page .sub-line{font-size:18px;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:46px;max-width:620px}
+.wrapc{max-width:1300px;margin:0 auto;padding:0 20px}
+.lead-sec{padding:120px 20px 70px;text-align:center}
+.lead-sec .p{max-width:760px;margin:0 auto}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chips span{border:1px solid rgba(197,164,126,.5);padding:8px 16px;font-size:13px;color:var(--txt)}
+/* tabs */
+.tabs{display:flex;justify-content:center;gap:50px;border-bottom:1px solid rgba(255,255,255,.12);margin:0 auto 60px;max-width:1300px}
+.tabs button{padding:18px 0;font-family:Marcellus,serif;font-size:20px;color:rgba(255,255,255,.55);border-bottom:1px solid transparent;margin-bottom:-1px;transition:.3s}
+.tabs button.on,.tabs button:hover{color:#fff;border-color:var(--gold)}
+.tab-panel{display:none}.tab-panel.on{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.tab-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.tab-head .p{max-width:560px}
+.tab-head .call{font-size:15px;color:var(--txt);white-space:nowrap}.tab-head .call a{color:var(--gold)}
+.room-list{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-bottom:120px}
+.rl{background:#0b0b0c;border:1px solid rgba(255,255,255,.06);transition:.4s}
+.rl:hover{border-color:rgba(197,164,126,.6);transform:translateY(-6px)}
+.rl .pic{position:relative;aspect-ratio:3/2;overflow:hidden}
+.rl .pic svg,.rl .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl .body{padding:30px 30px 34px}
+.rl .price{color:var(--gold);font-size:14px;letter-spacing:1px}.rl .price b{font-family:Marcellus,serif;font-weight:400;font-size:22px}
+.rl h3{font-family:Marcellus,serif;font-weight:400;font-size:26px;margin:10px 0 16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.rl .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--txt);margin-bottom:14px}
+.rl .meta i{font-style:normal;color:var(--gold);margin-right:6px}
+.rl .p{font-size:15px}
+.rl .btn-line{margin-top:22px}
+/* essentials */
+.ess{background:#0b0b0c;padding:120px 20px}
+.ess-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1300px;margin:60px auto 0;border-top:1px solid rgba(255,255,255,.1);border-left:1px solid rgba(255,255,255,.1)}
+.ess-item{padding:40px 30px;border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);transition:.3s}
+.ess-item:hover{background:rgba(197,164,126,.06)}
+.ess-item svg{width:38px;height:38px;fill:none;stroke:var(--gold);stroke-width:1.3;margin-bottom:20px}
+.ess-item h4{font-family:Marcellus,serif;font-weight:400;font-size:20px;margin-bottom:8px}
+.ess-item p{font-size:14.5px;line-height:1.65;color:var(--txt);font-weight:300}
+/* amenity blocks */
+.am{padding:110px 20px}
+.am:nth-of-type(even){background:#0b0b0c}
+.am .grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:100px;align-items:center}
+.am.flip .pair{order:2}
+.pair{position:relative;height:560px}
+.pair .ph{position:absolute}
+.pair .a{left:0;top:0;width:62%;height:86%}
+.pair .b{right:0;bottom:0;width:48%;height:58%;border:8px solid var(--bg)}
+.am:nth-of-type(even) .pair .b{border-color:#0b0b0c}
+.hours{margin-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;color:var(--txt)}
+.hours div b{font-weight:400;color:#fff}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+/* activities */
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 auto 60px}
+.filters button{padding:10px 20px;border:1px solid rgba(255,255,255,.25);font-size:14px;color:var(--txt);transition:.3s}
+.filters button.on,.filters button:hover{border-color:var(--gold);color:#fff;background:rgba(197,164,126,.12)}
+.a-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px;max-width:1300px;margin:0 auto;padding:0 20px 130px}
+.a-card.hide{display:none}
+.a-card .ph{position:relative;aspect-ratio:4/5;border:1px solid rgba(197,164,126,.6);overflow:hidden}
+.a-card .ph::after{content:"";position:absolute;inset:0;background:inherit;transition:transform 1s}
+.a-card .badge{z-index:2}
+.a-card .cat{display:block;margin:22px 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.a-card h4{font-family:Marcellus,serif;font-weight:400;font-size:25px;margin-bottom:10px}
+.a-card .p{font-size:15px}
+.a-card .when{display:block;margin-top:12px;font-size:13.5px;color:#fff}
+.a-card .btn-line{margin-top:20px}
+@media (max-width:1024px){
+  .hero.page{min-height:auto}.hero.page .content{padding:70px 24px 60px}
+  .tabs{gap:22px;overflow-x:auto;justify-content:flex-start;padding:0 4px}.tabs button{font-size:16px;white-space:nowrap}
+  .tab-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .room-list,.a-grid{grid-template-columns:1fr}
+  .ess-grid{grid-template-columns:1fr 1fr}.ess-item{padding:30px 20px}
+  .am{padding:80px 20px}.am .grid{grid-template-columns:1fr;gap:50px}.am.flip .pair{order:0}.pair{height:380px}
+}
 </style>
 </head>
 <body>
@@ -240,7 +316,7 @@ body{background:var(--bg)}
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
   <button class="close" data-close aria-label="Tutup">&times;</button>
-  <a href="#">Home</a><a href="#">Rooms</a><a href="#">Pages</a><a href="#">Contact</a>
+  <a href="nest.html">Home</a><a href="rooms.html">Rooms</a><a href="amenities.html">Amenities</a><a href="activities.html">Activities</a>
   <p>1250 West 6th Ave, New York, NY 10036, United States<br>Tel: +1 212 555 6688<br>booking@nest.com</p>
 </aside>
 
@@ -258,16 +334,16 @@ body{background:var(--bg)}
     <div class="nav-left">
       <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span></button>
       <ul class="menu">
-        <li class="active"><a href="#">Home <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="#">Home 1</a><a href="#">Home 2</a><a href="#">Home 3</a></div></li>
-        <li><a href="#">Rooms <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="#">Deluxe Room</a><a href="#">Suite</a><a href="#">Family Room</a></div></li>
-        <li><a href="#">Pages <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="#">About</a><a href="#">Gallery</a><a href="#">Contact</a></div></li>
+        <li class="active"><a href="nest.html">Home <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="nest.html">Homepage</a><a href="nest.html#rooms">Featured Rooms</a><a href="nest.html#newsForm">Newsletter</a></div></li>
+        <li><a href="rooms.html">Rooms <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="rooms.html#suites">Signature Suites</a><a href="rooms.html#family">Family Apartments</a><a href="rooms.html#studios">Cozy Studios</a></div></li>
+        <li><a href="amenities.html">Pages <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="amenities.html">Amenities &amp; Services</a><a href="activities.html">Local Activities</a></div></li>
       </ul>
     </div>
 
-    <a href="#" class="logo"><span class="word">NEST</span><span class="stars">★★★★★</span></a>
+    <a href="nest.html" class="logo"><span class="word">NEST</span><span class="stars">★★★★★</span></a>
 
     <div class="nav-right">
       <div class="lang"><button class="on" data-lang="en">EN</button> / <button data-lang="bm">BM</button></div>
@@ -401,6 +477,9 @@ body{background:var(--bg)}
   const fmt = d => d.toISOString().slice(0, 10);
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
+  const toast = msg => { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3000); };
+  let renderGuests = () => {};
+
   /* ---- i18n ---- */
   const T = {
     en:{eyebrow:"Welcome to Nest, a luxury homestay in the heart of the city",title:"Your Next Boutique Apartments",in:"Check In",out:"Check Out",guests:"Guests",check:"Check Availability",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",bad:"Check-out must be after check-in."},
@@ -412,10 +491,11 @@ body{background:var(--bg)}
     lang = b.dataset.lang;
     document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("on", x === b));
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
-    document.querySelector("[data-check]").textContent = t("check");
+    const dc = document.querySelector("[data-check]"); if (dc) dc.textContent = t("check");
     renderGuests();
   });
 
+  if ($("#booking")) {
   /* ---- dates ---- */
   const ci = $("#checkin"), co = $("#checkout");
   const today = new Date();
@@ -429,7 +509,7 @@ body{background:var(--bg)}
 
   /* ---- guests ---- */
   const g = { adults: 1, children: 0 };
-  const renderGuests = () => {
+  renderGuests = () => {
     $("#adultsN").textContent = g.adults; $("#childrenN").textContent = g.children;
     $("#guestTxt").textContent = `${g.adults} ${g.adults > 1 ? t("adultP") : t("adult")}, ${g.children} ${g.children === 1 ? t("child") : t("childP")}`;
   };
@@ -443,14 +523,15 @@ body{background:var(--bg)}
   renderGuests();
 
   /* ---- submit ---- */
-  const toast = msg => { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3000); };
   const check = e => {
     e && e.preventDefault();
     if (co.value <= ci.value) return toast(t("bad"));
     toast(`${t("ok")} ${ci.value} → ${co.value}, ${$("#guestTxt").textContent}`);
   };
   $("#booking").addEventListener("submit", check);
-  document.querySelector("[data-check]").onclick = () => $("#booking").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  const dcb = document.querySelector("[data-check]");
+  if (dcb) dcb.onclick = () => $("#booking") ? $("#booking").scrollIntoView({ behavior: "smooth", block: "center" }) : (location.href = "rooms.html");
 
 
   /* ---- testimonials ---- */
@@ -460,7 +541,9 @@ body{background:var(--bg)}
     ["“Quiet, comfortable and stylish. Perfect for a family weekend in the city. We will definitely come back.”","Aisyah Rahman","Google Reviews"],
     ["“Excellent value and an amazing location. The rooftop view at night is unforgettable.”","Marco Rossi","Airbnb"]
   ];
-  let qi = 0; const dots = $("#dots");
+  const dots = $("#dots");
+  if (dots) {
+  let qi = 0;
   Q.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Ulasan " + (i + 1)); b.onclick = () => showQ(i); dots.appendChild(b); });
   const showQ = i => {
     qi = i; const el = $("#qText"); el.style.opacity = 0;
@@ -468,9 +551,23 @@ body{background:var(--bg)}
     [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
   };
   showQ(0); setInterval(() => showQ((qi + 1) % Q.length), 6000);
+  }
+
+  /* ---- tabs (rooms page) ---- */
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("on", p.id === b.dataset.tab));
+  });
+  const hashTab = document.querySelector(`[data-tab="${location.hash.slice(1)}"]`); if (hashTab) hashTab.click();
+
+  /* ---- filter (activities page) ---- */
+  document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".a-card").forEach(c => c.classList.toggle("hide", b.dataset.filter !== "all" && c.dataset.cat !== b.dataset.filter));
+  });
 
   /* ---- newsletter ---- */
-  $("#newsForm").addEventListener("submit", e => {
+  $("#newsForm") && $("#newsForm").addEventListener("submit", e => {
     e.preventDefault();
     if (!$("#newsAgree").checked) return toast("Please agree to the Privacy Policy.");
     toast("Thank you for subscribing!"); e.target.reset();
