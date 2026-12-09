@@ -45,6 +45,24 @@ window.VIRELLO = window.VIRELLO || {};
       depositValue: 30
     },
 
+    // Gambar contoh sementara (Unsplash, lesen percuma). BUKAN gambar sebenar Homestay Raisya.
+    // Digunakan hanya apabila galeri admin masih kosong. Akan diganti dengan Cloudinary (Phase 5).
+    sampleImages: (function () {
+      const u = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w || 1200}&q=70`;
+      return {
+        hero: u('photo-1522708323590-d24dbb6b0267', 1920),
+        gallery: [
+          { category: 'Luar Rumah', title: 'Bahagian luar rumah', url: u('photo-1564013799919-ab600027ffc6') },
+          { category: 'Ruang Tamu', title: 'Ruang tamu', url: u('photo-1502672260266-1c1ef2d93688') },
+          { category: 'Bilik Tidur', title: 'Bilik tidur', url: u('photo-1505693416388-ac5ce068fe85') },
+          { category: 'Bilik Air', title: 'Bilik air', url: u('photo-1584622650111-993a426fbf0a') },
+          { category: 'Dapur', title: 'Dapur', url: u('photo-1556909114-f6e7ad7d3136') },
+          { category: 'Kemudahan', title: 'Kemudahan', url: u('photo-1571896349842-33c89424de2d') },
+          { category: 'Persekitaran', title: 'Persekitaran', url: u('photo-1500530855697-b586d89ba3ee') }
+        ]
+      };
+    })(),
+
     galleryCategories: [
       'Luar Rumah', 'Ruang Tamu', 'Bilik Tidur', 'Bilik Air',
       'Dapur', 'Kemudahan', 'Persekitaran'

@@ -142,9 +142,19 @@
       .filter((g) => g.visible !== false)
       .sort((a, b) => (a.order || 0) - (b.order || 0));
     if (real.length) return real;
-    return C.galleryCategories.map((c, i) => ({
-      id: 'ph-' + i, title: 'Gambar ' + c, category: c, url: '', placeholder: true, cover: i === 0
-    }));
+    // Galeri kosong: guna gambar contoh sementara (dilabel), atau placeholder jika tiada
+    const samples = (C.sampleImages && C.sampleImages.gallery) || [];
+    return C.galleryCategories.map((c, i) => {
+      const s = samples.find((x) => x.category === c);
+      return {
+        id: 'ph-' + i,
+        title: s ? s.title + ' (gambar contoh)' : 'Gambar ' + c,
+        category: c,
+        url: s ? s.url : '',
+        placeholder: true,
+        cover: i === 0
+      };
+    });
   }
 
   function renderGallery() {
@@ -728,8 +738,36 @@
     }
   }
 
+  // Gambar hero contoh + fallback jika mana-mana gambar gagal dimuat
+  function applyImages() {
+    const media = $('.hero-media');
+    const heroUrl = C.sampleImages && C.sampleImages.hero;
+    if (media && heroUrl) {
+      const probe = new Image();
+      probe.onload = () => {
+        media.style.backgroundImage = `url("${heroUrl}")`;
+        media.style.backgroundSize = 'cover';
+        media.style.backgroundPosition = 'center';
+        media.classList.add('has-image');
+        media.setAttribute('aria-label', 'Gambar contoh ruang tamu (sementara)');
+      };
+      probe.src = heroUrl;
+    }
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.failed) return;
+      img.dataset.failed = '1';
+      const box = document.createElement('div');
+      box.className = 'placeholder-box';
+      box.style.cssText = 'position:absolute;inset:0;border-radius:0';
+      box.textContent = (img.alt || 'Gambar') + ' — tidak dapat dimuat';
+      img.replaceWith(box);
+    }, true);
+  }
+
   function init() {
     S.init();
+    applyImages();
     E.sweep();
     const now = new Date();
     st.viewY = now.getUTCFullYear();
