@@ -538,9 +538,10 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 .hero .content,.hero.page .content{justify-content:flex-start;padding-top:max(50px,calc(50vh - 320px));padding-bottom:90px}
 .hero.page h1{margin:26px 0 18px}
 @media (max-width:760px){.hero .content,.hero.page .content{padding-top:max(40px,calc(50vh - 300px))}}
+body.no-sticky{--navh:0px}
 </style>
 </head>
-<body>
+<body class="no-sticky">
 
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
@@ -937,7 +938,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 
   /* ---- sticky header ---- */
   const navEl = document.querySelector("header.nav"), heroEl = document.querySelector(".hero");
-  if (navEl && heroEl) {
+  if (navEl && heroEl && !document.body.classList.contains("no-sticky")) {
     const tb = document.querySelector(".topbar");
     const stick = () => {
       const lim = (tb && getComputedStyle(tb).display !== "none" ? tb.offsetHeight : 0) + 20;
