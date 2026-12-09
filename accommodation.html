@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rooms — NEST</title>
-<meta name="claude:search" content="Rooms page for NEST homestay with a booking bar, tabbed room categories and room cards showing price, size, view and guests, plus included services.">
+<title>Accommodation — Homestay Raisya</title>
+<meta name="claude:search" content="Accommodation page for Homestay Raisya, a four-bedroom whole-house homestay. Dark, elegant layout with gallery, amenities, availability calendar with nightly rates, house rules, location, reviews and a sticky booking card that calculates the total.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <style>
@@ -106,6 +106,8 @@ body.drawer-open .drawer{transform:none}
 .toast{position:fixed;pointer-events:none;left:50%;bottom:30px;transform:translate(-50%,20px);background:#fff;color:#222;padding:14px 22px;font-size:14px;opacity:0;transition:.3s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.home-title{margin:26px 0 14px;max-width:none}
+.tagline{font-family:Marcellus,serif;font-size:26px;letter-spacing:.5px;color:var(--gold);margin-bottom:50px}
 .logo .sub-brand{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(197,164,126,.45);font-family:Jost,sans-serif;font-size:9.5px;font-weight:500;letter-spacing:3.2px;text-transform:uppercase;color:#fff;opacity:.9}
 
 /* ---------- DATE PICKER ---------- */
@@ -175,6 +177,7 @@ body.drawer-open .drawer{transform:none}
   .content{justify-content:flex-start;padding:80px 30px 60px}
   .eyebrow{font-size:12px;max-width:330px;line-height:1.3}
   h1{font-size:38px;line-height:1.3;margin:22px 0 46px;max-width:300px}
+  .home-title{margin-bottom:10px}.tagline{font-size:20px;margin-bottom:40px}
   .booking{grid-template-columns:1fr;width:320px}
   .field{border-right:0;border-bottom:1px solid var(--line);height:60px}
   .booking .submit{height:58px}
@@ -375,6 +378,131 @@ body{background:var(--bg)}
   .ess-grid{grid-template-columns:1fr 1fr}.ess-item{padding:30px 20px}
   .am{padding:80px 20px}.am .grid{grid-template-columns:1fr;gap:50px}.am.flip .pair{order:0}.pair{height:380px}
 }
+
+/* ---------- ACCOMMODATION ---------- */
+.hero.acc{min-height:68vh}
+.subnav{position:sticky;top:0;z-index:25;background:rgba(20,21,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.subnav .in2{max-width:1300px;margin:0 auto;padding:0 20px;display:flex;gap:34px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;padding:20px 0;font-size:14px;letter-spacing:.5px;color:rgba(255,255,255,.6);border-bottom:1.5px solid transparent;transition:.2s}
+.subnav a:hover,.subnav a.on{color:#fff;border-color:var(--gold)}
+.acc-wrap{max-width:1300px;margin:0 auto;padding:70px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:70px;align-items:start}
+.acc-sec{padding:60px 0;border-bottom:1px solid rgba(255,255,255,.08);scroll-margin-top:70px}
+.acc-sec:first-child{padding-top:0}
+.acc-sec .h3{font-size:34px;margin-top:10px}
+.rating{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--txt);margin-bottom:26px}.rating b{color:#E2B887;font-weight:500}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 34px}
+.st{border:1px solid rgba(226,184,135,.25);padding:20px 18px;border-radius:8px}
+.st svg{width:30px;height:30px;stroke:#E2B887;fill:none;stroke-width:1.3}
+.st b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:26px;margin-top:10px}
+.st span{font-size:13px;color:var(--txt)}
+.beds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.bed{background:#0b0b0c;border-radius:8px;padding:20px}
+.bed svg{width:42px;height:30px;stroke:#E2B887;fill:none;stroke-width:1.4}
+.bed h4{font-family:Marcellus,serif;font-weight:400;font-size:18px;margin:12px 0 4px}
+.bed p{font-size:13.5px;color:var(--txt)}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px}
+.gal button{position:relative;overflow:hidden;border-radius:8px;padding:0}
+.gal button:first-child{grid-row:span 2}
+.gal .ph,.gal svg,.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal button:hover .ph,.gal button:hover svg,.gal button:hover img{transform:scale(1.05)}
+.gal em{position:absolute;left:12px;bottom:12px;z-index:2;font-style:normal;font-size:12px;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px}
+.gal .more{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(0,0,0,.55);font-size:15px}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,4,3,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:30px}
+.lb.open{display:flex}
+.lb .frame{position:relative;width:min(1000px,92vw);aspect-ratio:3/2;border-radius:8px;overflow:hidden}
+.lb .frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb p{font-family:Marcellus,serif;font-size:18px}
+.lb .x{position:absolute;top:20px;right:28px;font-size:34px}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border:1px solid rgba(226,184,135,.5);border-radius:50%;font-size:24px}
+.lb .pv{left:24px}.lb .nx{right:24px}
+/* amenities */
+.am-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px;margin-top:10px}
+.am-i{display:flex;align-items:center;gap:14px;font-size:15px;padding:8px 0}
+.am-i svg{width:26px;height:26px;stroke:#E2B887;fill:none;stroke-width:1.4;flex:none}
+.am-grid .am-i.extra{display:none}.am-grid.all .am-i.extra{display:flex}
+.btn-line.sm{margin-top:24px;padding:11px 20px;font-size:14px}
+/* availability */
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.rt{border:1px solid rgba(226,184,135,.25);border-radius:8px;padding:20px}
+.rt span{font-size:13px;color:var(--txt)}
+.rt b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:#E2B887;margin:6px 0 2px}
+.rt small{font-size:12.5px;color:var(--txt)}
+.fees{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:14px;color:var(--txt);margin-bottom:34px}
+.fees b{color:#fff;font-weight:500}
+.av-wrap{background:rgba(36,26,18,.55);border:1px solid rgba(226,184,135,.18);border-radius:10px;padding:28px}
+.av-wrap .cal-months{margin-top:0;gap:40px}
+.av-wrap .cal-d{height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1}
+.av-wrap .cal-d small{font-size:10px;font-weight:400;opacity:.75}
+.av-wrap .cal-legend{margin-top:22px}
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+.rl2{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.rl2 svg{width:24px;height:24px;stroke:#E2B887;fill:none;stroke-width:1.4;flex:none}
+.rl2 b{display:block;font-weight:500;margin-bottom:2px}.rl2 span{color:var(--txt);font-size:14px}
+.policy{margin-top:30px;background:#0b0b0c;border-left:2px solid #E2B887;padding:20px 24px;font-size:14.5px;line-height:1.75;color:var(--txt)}
+.policy b{color:#fff;font-weight:500}
+/* location */
+.map{position:relative;aspect-ratio:16/8;border-radius:10px;overflow:hidden;background:#1c1a17}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);text-align:center}
+.pin i{display:block;width:44px;height:44px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E2B887;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.pin span{display:inline-block;margin-top:14px;background:rgba(0,0,0,.75);padding:6px 12px;border-radius:4px;font-size:13px}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;margin-top:26px}
+.near div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px;color:var(--txt)}
+.near b{color:#fff;font-weight:400}
+/* reviews */
+.rv-top{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;margin-bottom:34px}
+.rv-score b{font-family:Marcellus,serif;font-weight:400;font-size:64px;color:#E2B887;line-height:1}
+.rv-score span{display:block;font-size:14px;color:var(--txt);margin-top:8px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.bar{font-size:14px;color:var(--txt)}
+.bar div{display:flex;justify-content:space-between;margin-bottom:6px}
+.bar i{display:block;height:4px;background:rgba(255,255,255,.1);border-radius:2px}.bar i em{display:block;height:100%;background:#E2B887;border-radius:2px}
+.rvs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rv{background:#0b0b0c;border-radius:8px;padding:24px}
+.rv .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rv .av{width:42px;height:42px;border-radius:50%;background:#4a3828;display:grid;place-items:center;font-family:Marcellus,serif;color:#E2B887}
+.rv .who b{display:block;font-weight:500}.rv .who span{font-size:12.5px;color:var(--txt)}
+.rv .st5{color:#E2B887;letter-spacing:3px;font-size:13px}
+.rv p{font-size:14.5px;line-height:1.7;color:var(--txt);margin-top:8px}
+.sample{font-size:12px;color:rgba(255,255,255,.45);margin-top:16px}
+/* booking card */
+.bk-card{position:sticky;top:90px;background:rgba(36,26,18,.85);border:1px solid rgba(226,184,135,.3);border-radius:12px;padding:28px;scroll-margin-top:90px}
+.bk-price{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.bk-price b{font-family:Marcellus,serif;font-weight:400;font-size:32px;color:#E2B887}
+.bk-price span{font-size:14px;color:var(--txt)}
+.bk-sub{font-size:13px;color:var(--txt);margin-bottom:22px}
+.bk-card .booking{grid-template-columns:1fr 1fr;width:100%;border:1px solid rgba(226,184,135,.45);border-radius:8px}
+.bk-card .booking::before{display:none}
+.bk-card .field{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-right:1px solid rgba(226,184,135,.45);border-bottom:1px solid rgba(226,184,135,.45)}
+.bk-card .field:nth-child(2){border-right:0}
+.bk-card #guestsField{grid-column:span 2;border-right:0;border-bottom:0}
+.bk-card .field .lbl{font-family:Jost,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#E2B887}
+.bk-card .field .val{width:100%;justify-content:space-between;font-size:15px}
+.bk-card .submit{grid-column:span 2;margin:0;height:52px;background:#E2B887;color:#2b2118;font-family:Jost,sans-serif;font-weight:600;font-size:16px;border-radius:0 0 7px 7px}
+.bk-card .submit:hover{background:#FBEAD2}
+.bk-card .guests-pop{width:100%;left:0;right:auto}
+.bk-lines{margin-top:20px;font-size:14.5px}
+.bk-lines div{display:flex;justify-content:space-between;padding:7px 0;color:var(--txt)}
+.bk-lines .tot{margin-top:8px;padding-top:14px;border-top:1px solid rgba(226,184,135,.3);color:#fff;font-weight:500;font-size:16px}
+.bk-lines .dep{font-size:13px;opacity:.8}
+.bk-note{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+.mbar{display:none}
+@media (max-width:1024px){
+  .acc-wrap{grid-template-columns:1fr;gap:0;padding-top:40px}
+  .bk-card{position:static;margin:40px 0}
+  .stats4,.beds{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:220px 130px 130px}.gal button:first-child{grid-column:span 2;grid-row:auto}
+  .am-grid,.rules,.near,.bars,.rvs,.rates{grid-template-columns:1fr}
+  .rv-top{grid-template-columns:1fr;gap:20px}
+  .av-wrap{padding:16px}.av-wrap .cal-d{height:48px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:36;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(20,16,12,.97);border-top:1px solid rgba(226,184,135,.3)}
+  .mbar b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#E2B887}.mbar span{font-size:12px;color:var(--txt);display:block}
+  .mbar button{background:#E2B887;color:#2b2118;font-weight:600;padding:12px 24px;border-radius:7px}
+  body{padding-bottom:70px}
+  .to-top{bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -382,11 +510,11 @@ body{background:var(--bg)}
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
   <button class="close" data-close aria-label="Tutup">&times;</button>
-  <a href="nest.html">Home</a><a href="rooms.html">Rooms</a><a href="amenities.html">Amenities</a><a href="activities.html">Activities</a>
+  <a href="nest.html">Home</a><a href="accommodation.html">Accommodation</a><a href="explore.html">Explore</a>
   <p>1250 West 6th Ave, New York, NY 10036, United States<br>Tel: +1 212 555 6688<br>booking@nest.com</p>
 </aside>
 
-<section class="hero page">
+<section class="hero page acc">
   <div class="topbar">
     <span>1250 West 6th Ave, New York, NY 10036, United States</span>
     <div class="info">
@@ -400,12 +528,11 @@ body{background:var(--bg)}
     <div class="nav-left">
       <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span></button>
       <ul class="menu">
-        <li><a href="nest.html">Home <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="nest.html">Homepage</a><a href="rooms.html">Our Rooms</a><a href="amenities.html">Amenities</a></div></li>
-        <li class="active"><a href="rooms.html">Rooms <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="rooms.html#suites">Signature Suites</a><a href="rooms.html#family">Family Apartments</a><a href="rooms.html#studios">Cozy Studios</a></div></li>
-        <li><a href="amenities.html">Pages <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="amenities.html">Amenities &amp; Services</a><a href="activities.html">Local Activities</a></div></li>
+        <li><a href="nest.html">Home</a></li>
+        <li class="active"><a href="accommodation.html">Accommodation <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="accommodation.html#overview">Overview</a><a href="accommodation.html#gallery">Gallery</a><a href="accommodation.html#amenities">Amenities</a><a href="accommodation.html#availability">Availability &amp; Rates</a><a href="accommodation.html#rules">House Rules</a><a href="accommodation.html#location">Location</a><a href="accommodation.html#reviews">Reviews</a></div></li>
+        <li><a href="explore.html">Explore <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="explore.html">All Places</a><a href="explore.html#culture">Arts &amp; Culture</a><a href="explore.html#food">Food &amp; Dining</a><a href="explore.html#nature">Nature &amp; Outdoor</a><a href="explore.html#night">Nightlife</a></div></li>
       </ul>
     </div>
 
@@ -418,9 +545,89 @@ body{background:var(--bg)}
   </header>
 
   <main class="content">
-    <p class="eyebrow">Rooms &amp; Suites</p>
-    <h1>Book Your Stay</h1>
-    <p class="sub-line">A stay infused with comfort, character and calm.</p>
+    <p class="eyebrow">Accommodation</p>
+    <h1>Homestay Raisya</h1>
+    <p class="sub-line">A whole house just for you: four bedrooms, three bathrooms and plenty of space for family and friends.</p>
+  </main>
+</section>
+
+<nav class="subnav" aria-label="Sections"><div class="in2">
+  <a href="#overview">Overview</a><a href="#gallery">Gallery</a><a href="#amenities">Amenities</a><a href="#availability">Availability &amp; Rates</a><a href="#rules">House Rules</a><a href="#location">Location</a><a href="#reviews">Reviews</a>
+</div></nav>
+
+<div class="acc-wrap">
+  <div>
+    <section class="acc-sec" id="overview">
+      <p class="kicker">Entire home</p>
+      <h2 class="h3">Your private home away from home</h2>
+      <div class="rating"><span style="color:#E2B887">★★★★★</span><b>4.9</b> · 32 reviews</div>
+      <div class="stats4"><div class="st"><svg viewBox="0 0 32 32"><path d="M4 26V14l12-9 12 9v12M12 26v-8h8v8"/></svg><b>4</b><span>Bedrooms</span></div><div class="st"><svg viewBox="0 0 32 32"><path d="M3 24V8M29 24v-6M3 18h26M7 18v-4a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v4"/></svg><b>4</b><span>Beds</span></div><div class="st"><svg viewBox="0 0 32 32"><path d="M4 16h24v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM8 16V7a3 3 0 0 1 6 0"/></svg><b>3</b><span>Bathrooms</span></div><div class="st"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M3 26c0-5 4-8 8-8s8 3 8 8M19 18c4 0 9 2 9 7"/></svg><b>8–10</b><span>Guests recommended</span></div></div>
+      <p class="p">Homestay Raisya is a bright, fully furnished single-storey house in a quiet neighbourhood, made for families and groups who want to stay together. Cook together in the full kitchen, gather around the ten-seat dining table, and relax in the living room after a day out.</p>
+      <p class="p" style="margin-top:14px">Every bedroom is air-conditioned, fresh linen and towels are provided, and the house is cleaned before every stay. The whole house is yours: no shared spaces, no other guests.</p>
+      <div class="beds"><div class="bed"><svg viewBox="0 0 42 30"><path d="M3 26V6M39 26v-8M3 18h36M3 22h36M8 18v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5"/></svg><h4>Bedroom 1 · Master</h4><p>1 King bed · attached bathroom</p></div><div class="bed"><svg viewBox="0 0 42 30"><path d="M3 26V6M39 26v-8M3 18h36M3 22h36M8 18v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5"/></svg><h4>Bedroom 2</h4><p>1 Queen bed</p></div><div class="bed"><svg viewBox="0 0 42 30"><path d="M3 26V6M39 26v-8M3 18h36M3 22h36M8 18v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5"/></svg><h4>Bedroom 3</h4><p>1 Queen bed</p></div><div class="bed"><svg viewBox="0 0 42 30"><path d="M3 26V6M39 26v-8M3 18h36M3 22h36M8 18v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5"/></svg><h4>Bedroom 4</h4><p>1 Single bed · extra mattress available</p></div></div>
+    </section>
+
+    <section class="acc-sec" id="gallery">
+      <p class="kicker">Gallery</p>
+      <h2 class="h3">Take a look inside</h2>
+      <div class="gal"><button type="button" data-i="0" aria-label="View Living Room"><div class="ph ph3"></div><img src="images/house-1.jpg" alt="Living Room" onerror="this.remove()"><em>Living Room</em></button><button type="button" data-i="1" aria-label="View Master Bedroom"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a35"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lg1" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#f6e6c8" stop-opacity=".5"/><stop offset="1" stop-color="#f6e6c8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wg1)"/><rect x="185" y="18" width="90" height="100" fill="#f6e6c8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lg1)"/><path d="M0 150h300v50H0z" fill="#4a3a2c"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#6b5847" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#d8d0c4"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/house-2.jpg" alt="Master Bedroom" onerror="this.remove()"><em>Master Bedroom</em></button><button type="button" data-i="2" aria-label="View Kitchen &amp; Dining"><div class="ph ph8"></div><img src="images/house-3.jpg" alt="Kitchen &amp; Dining" onerror="this.remove()"><em>Kitchen &amp; Dining</em></button><button type="button" data-i="3" aria-label="View Bedroom 2"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a34"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lg2" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e8efe6" stop-opacity=".5"/><stop offset="1" stop-color="#e8efe6" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wg2)"/><rect x="185" y="18" width="90" height="100" fill="#e8efe6" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lg2)"/><path d="M0 150h300v50H0z" fill="#3a3530"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#4f5f4c" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#cfc8bc"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/house-4.jpg" alt="Bedroom 2" onerror="this.remove()"><em>Bedroom 2</em></button><button type="button" data-i="4" aria-label="View Bathroom"><div class="ph ph2"></div><img src="images/house-5.jpg" alt="Bathroom" onerror="this.remove()"><em>Bathroom</em><span class=more>+2 photos</span></button></div>
+    </section>
+
+    <section class="acc-sec" id="amenities">
+      <p class="kicker">Amenities</p>
+      <h2 class="h3">What this home offers</h2>
+      <div class="am-grid" id="amGrid"><div class="am-i"><svg viewBox="0 0 32 32"><path d="M4 12a17 17 0 0 1 24 0M8 16a11 11 0 0 1 16 0M12 20a5 5 0 0 1 8 0"/><circle cx="16" cy="24" r="1.5"/></svg><span>Fast Wi-Fi</span></div><div class="am-i"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="10" rx="2"/><path d="M8 13h16M10 21l-2 4M16 21v4M22 21l2 4"/></svg><span>Air-conditioning in all rooms</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M6 4v10a3 3 0 0 0 6 0V4M9 4v24M22 28V4c-3 0-5 4-5 10h5"/></svg><span>Full kitchen</span></div><div class="am-i"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="2"/><path d="M11 27h10"/></svg><span>Smart TV &amp; Netflix</span></div><div class="am-i"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><circle cx="16" cy="17" r="6"/><path d="M10 8h3"/></svg><span>Washing machine</span></div><div class="am-i"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M13 23V9h5a4 4 0 0 1 0 8h-5"/></svg><span>Free parking (3 cars)</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M16 4c4 6 7 10 7 14a7 7 0 0 1-14 0c0-4 3-8 7-14z"/></svg><span>Water heater</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M5 12h22a11 11 0 0 1-22 0zM10 23l-3 6M22 23l3 6M12 4c0 2 2 2 2 4M18 4c0 2 2 2 2 4"/></svg><span>BBQ area</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M6 6h20v6H6zM8 12v14h16V12M12 16h8"/></svg><span>Fresh towels &amp; linen</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M4 22h22a4 4 0 0 0-4-8H10l-6 8zM10 14V9h8"/></svg><span>Iron &amp; ironing board</span></div><div class="am-i"><svg viewBox="0 0 32 32"><circle cx="12" cy="13" r="7"/><path d="M19 11h8v4h-8M12 20l2 8"/></svg><span>Hair dryer</span></div><div class="am-i"><svg viewBox="0 0 32 32"><path d="M8 4h16v24H8zM8 10h16M12 16h8M12 20h8"/></svg><span>Prayer mats &amp; Qibla direction</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="24" rx="2"/><path d="M8 13h16M12 8v2M12 17v3"/></svg><span>Refrigerator</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="2"/><rect x="7" y="11" width="13" height="10"/><path d="M24 12v2"/></svg><span>Microwave</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><path d="M4 12h24M8 12v14M24 12v14M4 8h24"/></svg><span>Dining table for 10</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><path d="M8 28l4-12h8l4 12"/></svg><span>Children's play area</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><path d="M4 10l18-4 2 6-18 4zM12 15l2 7h-6M24 9l4-1"/></svg><span>CCTV at entrance</span></div><div class="am-i extra"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="17" rx="2"/><path d="M12 9V5h8v4M16 13v9M11.5 17.5h9"/></svg><span>First aid kit</span></div></div>
+      <button type="button" class="btn-line sm" id="amMore">Show all 18 amenities</button>
+    </section>
+
+    <section class="acc-sec" id="availability">
+      <p class="kicker">Availability &amp; Rates</p>
+      <h2 class="h3">Choose your dates</h2>
+      <div class="rates">
+        <div class="rt"><span>Weekday</span><b>RM 450</b><small>Sun – Thu, per night</small></div>
+        <div class="rt"><span>Weekend</span><b>RM 550</b><small>Fri – Sat, per night</small></div>
+        <div class="rt"><span>Public &amp; school holidays</span><b>RM 650</b><small>Per night · min. 2 nights</small></div>
+      </div>
+      <div class="fees"><span>Cleaning fee <b>RM 80</b> / stay</span><span>Security deposit <b>RM 200</b> (refundable)</span><span>Extra mattress <b>Free</b></span></div>
+      <div class="av-wrap"><div class="cal-months" id="avMonths"></div>
+        <div class="cal-legend">
+          <span><i class="lg-av"></i><em>Available</em></span>
+          <span><i class="lg-hol"></i><em>Public holiday</em></span>
+          <span><i class="lg-bk"></i><em>Fully booked</em></span>
+          <span><i class="lg-na"></i><em>Unavailable</em></span>
+        </div>
+      </div>
+      <p class="sample">Tap any available date to start your booking. Rates shown are sample prices.</p>
+    </section>
+
+    <section class="acc-sec" id="rules">
+      <p class="kicker">House Rules</p>
+      <h2 class="h3">Good to know before you stay</h2>
+      <div class="rules"><div class="rl2"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><div><b>Check-in</b><span>From 3:00 PM</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7h-5"/></svg><div><b>Check-out</b><span>Before 12:00 PM</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><path d="M4 20h20v5H4zM27 20v5M6 6l20 20"/></svg><div><b>No smoking</b><span>Inside the house</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><circle cx="10" cy="10" r="3"/><circle cx="22" cy="10" r="3"/><circle cx="6" cy="17" r="2.5"/><circle cx="26" cy="17" r="2.5"/><path d="M10 26c0-4 3-7 6-7s6 3 6 7z"/></svg><div><b>No pets</b><span>Sorry, pets are not allowed</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><path d="M22 20A10 10 0 0 1 12 6a10 10 0 1 0 10 14z"/></svg><div><b>Quiet hours</b><span>11:00 PM – 7:00 AM</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><path d="M8 28l6-16 6 6zM18 6l2 3M24 10l3-1M22 4l1 3"/></svg><div><b>No parties or events</b><span>Without prior approval</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><path d="M22 6a11 11 0 1 0 4 15 9 9 0 1 1-4-15z"/></svg><div><b>Muslim-friendly</b><span>No alcohol or pork on the premises</span></div></div><div class="rl2"><svg viewBox="0 0 32 32"><path d="M6 26h20M10 26V12h12v14M13 12V6h6v6"/></svg><div><b>Keep the house tidy</b><span>Please wash used dishes before leaving</span></div></div></div>
+      <div class="policy"><b>Cancellation policy:</b> free cancellation up to 7 days before check-in. 50% refund between 7 days and 48 hours before check-in. No refund within 48 hours.<br><b>Security deposit:</b> RM 200, refunded within 3 working days after check-out if there is no damage.</div>
+    </section>
+
+    <section class="acc-sec" id="location">
+      <p class="kicker">Location</p>
+      <h2 class="h3">Where you'll be</h2>
+      <div class="map"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="400" fill="#1d1b18"/><g stroke="#2c2924" stroke-width="18" fill="none"><path d="M-20 120h840M-20 290h840M180-20v440M520-20v440"/></g><g stroke="#3a352e" stroke-width="7" fill="none"><path d="M-20 205h840M350-20v440M650-20v440M60 -20l300 440"/></g><path d="M600 300c60-20 140-10 220 20v100H560z" fill="#1f2d2b"/><rect x="40" y="20" width="110" height="80" rx="4" fill="#26302a"/><rect x="560" y="140" width="70" height="50" rx="4" fill="#2a2621"/><rect x="380" y="220" width="120" height="50" rx="4" fill="#2a2621"/><rect x="200" y="300" width="130" height="80" rx="4" fill="#26302a"/></svg><div class="pin"><i></i><span>Homestay Raisya</span></div></div>
+      <p class="p" style="margin-top:20px">Full address will be shared after booking is confirmed.</p>
+      <div class="near"><div><b>Town centre</b><span>5 min drive</span></div><div><b>Night market</b><span>8 min drive</span></div><div><b>Beach</b><span>12 min drive</span></div><div><b>Masjid</b><span>3 min walk</span></div><div><b>Supermarket</b><span>6 min drive</span></div><div><b>Airport</b><span>25 min drive</span></div><div><b>Hospital</b><span>10 min drive</span></div><div><b>Petrol station</b><span>4 min drive</span></div></div>
+      <a href="https://www.google.com/maps/search/Homestay+Raisya" class="btn-line sm">Get Directions</a>
+    </section>
+
+    <section class="acc-sec" id="reviews" style="border-bottom:0">
+      <p class="kicker">Reviews</p>
+      <h2 class="h3">What guests say</h2>
+      <div class="rv-top"><div class="rv-score"><b>4.9</b><span>★★★★★ · 32 reviews</span></div><div class="bars"><div class="bar"><div><span>Cleanliness</span><span>4.9</span></div><i><em style="width:98%"></em></i></div><div class="bar"><div><span>Location</span><span>4.8</span></div><i><em style="width:96%"></em></i></div><div class="bar"><div><span>Value</span><span>4.9</span></div><i><em style="width:98%"></em></i></div><div class="bar"><div><span>Communication</span><span>5.0</span></div><i><em style="width:100%"></em></i></div><div class="bar"><div><span>Check-in</span><span>4.9</span></div><i><em style="width:98%"></em></i></div><div class="bar"><div><span>Comfort</span><span>4.8</span></div><i><em style="width:96%"></em></i></div></div></div>
+      <div class="rvs"><div class="rv"><div class="who"><div class="av">A</div><div><b>Aina</b><span>Family trip · Nov 2026</span></div></div><div class="st5">★★★★★</div><p>Spacious, very clean and the kitchen had everything we needed. Perfect for our family of nine. The host replied quickly to every question.</p></div><div class="rv"><div class="who"><div class="av">H</div><div><b>Hafiz</b><span>Weekend stay · Oct 2026</span></div></div><div class="st5">★★★★★</div><p>Great location, close to the masjid and food stalls. Parking fits three cars, which was a big plus for our group.</p></div><div class="rv"><div class="who"><div class="av">M</div><div><b>Mei Ling</b><span>Holiday · Sep 2026</span></div></div><div class="st5">★★★★★</div><p>Beds were comfortable and the air-conditioning worked well in every room. Kids loved the play area. Would book again.</p></div><div class="rv"><div class="who"><div class="av">D</div><div><b>Daniel</b><span>Business trip · Aug 2026</span></div></div><div class="st5">★★★★★</div><p>Quiet neighbourhood and fast Wi-Fi, so I could work comfortably. Check-in was easy with clear instructions.</p></div></div>
+      <p class="sample">Sample reviews for layout preview.</p>
+    </section>
+  </div>
+
+  <aside class="bk-card" id="bkCard" aria-label="Booking">
+    <div class="bk-price"><b>RM 450</b><span>/ night</span></div>
+    <p class="bk-sub">From · weekday rate · entire house</p>
     <form class="booking" id="booking">
       <label class="field">
         <span class="lbl" data-i18n="in">Check In</span>
@@ -444,58 +651,15 @@ body{background:var(--bg)}
       </div>
       <button type="submit" class="submit" data-i18n="check">Book Now</button>
     </form>
-  </main>
-</section>
-<section class="lead-sec reveal">
-  <p class="kicker">Our Accommodation</p>
-  <h2 class="h2">Refined Spaces, Thoughtfully Designed</h2>
-  <p class="p">Every Nest room includes a private bathroom with rain shower, smart TV, fast free Wi-Fi, a minibar, coffee machine and premium bedding. Choose the space that suits your stay.</p>
-  <div class="chips"><span>Free Wi-Fi</span><span>Smart TV</span><span>Coffee Machine</span><span>Minibar</span><span>Rain Shower</span><span>Air Conditioning</span></div>
-</section>
+    <div class="bk-lines" id="bkLines"></div>
+    <p class="bk-note" data-i18n="noCharge">You won't be charged yet</p>
+  </aside>
+</div>
 
-<section class="wrapc">
-  <div class="tabs reveal"><button data-tab="suites" class="on">Signature Suites</button><button data-tab="family">Family Apartments</button><button data-tab="studios">Cozy Studios</button></div>
-  <div class="tab-panel on" id="suites">
-    <div class="tab-head"><div><p class="kicker">Welcome to Nest</p><h3 class="h3">Signature Suites</h3><p class="p">Spacious top-floor suites with separate living areas, curated art and sweeping city views. Ideal for longer stays and special occasions.</p></div><p class="call">Need help choosing? <a href="tel:+12125556688">+1 212 555 6688</a></p></div>
-    <div class="room-list">
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a34"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr1" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e8efe6" stop-opacity=".5"/><stop offset="1" stop-color="#e8efe6" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr1)"/><rect x="185" y="18" width="90" height="100" fill="#e8efe6" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr1)"/><path d="M0 150h300v50H0z" fill="#3a3530"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#4f5f4c" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#cfc8bc"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#4f5f4c" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-1.jpg" alt="Grand Signature Suite" onerror="this.remove()"></div><div class="body"><span class="price"><b>$520</b> / Night</span><h3>Grand Signature Suite</h3><div class="meta"><span><i>◇</i>1184 ft² / 110 m²</span><span><i>◇</i>Skyline View</span><span><i>◇</i>4 Guests</span></div><p class="p">King bed, private lounge and a soaking tub beside floor-to-ceiling windows.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f2a"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr2" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr2)"/><rect x="185" y="18" width="90" height="100" fill="#ffd9a8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr2)"/><path d="M0 150h300v50H0z" fill="#2c2622"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#8a6a4a" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#e2d8c8"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#8a6a4a" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-2.jpg" alt="Skyline Suite" onerror="this.remove()"></div><div class="body"><span class="price"><b>$460</b> / Night</span><h3>Skyline Suite</h3><div class="meta"><span><i>◇</i>1023 ft² / 95 m²</span><span><i>◇</i>Skyline View</span><span><i>◇</i>4 Guests</span></div><p class="p">A bright corner suite with a reading nook and a dining table for four.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr3" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e9eef5" stop-opacity=".5"/><stop offset="1" stop-color="#e9eef5" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr3)"/><rect x="185" y="18" width="90" height="100" fill="#e9eef5" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr3)"/><path d="M0 150h300v50H0z" fill="#3b342d"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#5b5f66" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#dcd5ca"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#5b5f66" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-3.jpg" alt="Terrace Suite" onerror="this.remove()"></div><div class="body"><span class="price"><b>$580</b> / Night</span><h3>Terrace Suite</h3><div class="meta"><span><i>◇</i>1292 ft² / 120 m²</span><span><i>◇</i>Garden View</span><span><i>◇</i>6 Guests</span></div><p class="p">Two bedrooms opening onto a private planted terrace with outdoor seating.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-    </div>
-  </div>
-  <div class="tab-panel" id="family">
-    <div class="tab-head"><div><p class="kicker">Welcome to Nest</p><h3 class="h3">Family Apartments</h3><p class="p">Comfortable apartments with full kitchens and extra space for children, so the whole family can settle in and feel at home.</p></div><p class="call">Need help choosing? <a href="tel:+12125556688">+1 212 555 6688</a></p></div>
-    <div class="room-list">
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a35"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr4" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#f6e6c8" stop-opacity=".5"/><stop offset="1" stop-color="#f6e6c8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr4)"/><rect x="185" y="18" width="90" height="100" fill="#f6e6c8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr4)"/><path d="M0 150h300v50H0z" fill="#4a3a2c"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#6b5847" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#d8d0c4"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#6b5847" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-4.jpg" alt="Family Apartment" onerror="this.remove()"></div><div class="body"><span class="price"><b>$340</b> / Night</span><h3>Family Apartment</h3><div class="meta"><span><i>◇</i>753 ft² / 70 m²</span><span><i>◇</i>Courtyard View</span><span><i>◇</i>4 Guests</span></div><p class="p">Two bedrooms, a full kitchen and a cosy living room with a sofa bed.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a34"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr5" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e8efe6" stop-opacity=".5"/><stop offset="1" stop-color="#e8efe6" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr5)"/><rect x="185" y="18" width="90" height="100" fill="#e8efe6" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr5)"/><path d="M0 150h300v50H0z" fill="#3a3530"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#4f5f4c" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#cfc8bc"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#4f5f4c" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-5.jpg" alt="Garden Apartment" onerror="this.remove()"></div><div class="body"><span class="price"><b>$380</b> / Night</span><h3>Garden Apartment</h3><div class="meta"><span><i>◇</i>807 ft² / 75 m²</span><span><i>◇</i>Garden View</span><span><i>◇</i>5 Guests</span></div><p class="p">Ground-floor apartment with direct access to the shared garden.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f2a"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr6" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr6)"/><rect x="185" y="18" width="90" height="100" fill="#ffd9a8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr6)"/><path d="M0 150h300v50H0z" fill="#2c2622"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#8a6a4a" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#e2d8c8"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#8a6a4a" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-6.jpg" alt="Loft Apartment" onerror="this.remove()"></div><div class="body"><span class="price"><b>$300</b> / Night</span><h3>Loft Apartment</h3><div class="meta"><span><i>◇</i>667 ft² / 62 m²</span><span><i>◇</i>City View</span><span><i>◇</i>4 Guests</span></div><p class="p">Double-height living space with a mezzanine bedroom and warm wood finishes.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-    </div>
-  </div>
-  <div class="tab-panel" id="studios">
-    <div class="tab-head"><div><p class="kicker">Welcome to Nest</p><h3 class="h3">Cozy Studios</h3><p class="p">Smart, stylish studios that make the most of every square metre. Perfect for solo travellers, couples and business trips.</p></div><p class="call">Need help choosing? <a href="tel:+12125556688">+1 212 555 6688</a></p></div>
-    <div class="room-list">
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr7" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e9eef5" stop-opacity=".5"/><stop offset="1" stop-color="#e9eef5" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr7)"/><rect x="185" y="18" width="90" height="100" fill="#e9eef5" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr7)"/><path d="M0 150h300v50H0z" fill="#3b342d"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#5b5f66" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#dcd5ca"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#5b5f66" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-7.jpg" alt="Studio with Balcony" onerror="this.remove()"></div><div class="body"><span class="price"><b>$190</b> / Night</span><h3>Studio with Balcony</h3><div class="meta"><span><i>◇</i>431 ft² / 40 m²</span><span><i>◇</i>City View</span><span><i>◇</i>2 Guests</span></div><p class="p">Queen bed, a compact kitchenette and a small balcony for morning coffee.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a35"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr8" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#f6e6c8" stop-opacity=".5"/><stop offset="1" stop-color="#f6e6c8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr8)"/><rect x="185" y="18" width="90" height="100" fill="#f6e6c8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr8)"/><path d="M0 150h300v50H0z" fill="#4a3a2c"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#6b5847" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#d8d0c4"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#6b5847" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-8.jpg" alt="Classic Studio" onerror="this.remove()"></div><div class="body"><span class="price"><b>$160</b> / Night</span><h3>Classic Studio</h3><div class="meta"><span><i>◇</i>366 ft² / 34 m²</span><span><i>◇</i>Courtyard View</span><span><i>◇</i>2 Guests</span></div><p class="p">A calm, quiet studio with a work desk and a rain shower.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-      <article class="rl"><div class="pic"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wr9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a34"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lr9" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e8efe6" stop-opacity=".5"/><stop offset="1" stop-color="#e8efe6" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wr9)"/><rect x="185" y="18" width="90" height="100" fill="#e8efe6" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lr9)"/><path d="M0 150h300v50H0z" fill="#3a3530"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#4f5f4c" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#cfc8bc"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><path d="M20 136h180v8H20z" fill="#4f5f4c" opacity=".6"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/room-9.jpg" alt="Corner Studio" onerror="this.remove()"></div><div class="body"><span class="price"><b>$210</b> / Night</span><h3>Corner Studio</h3><div class="meta"><span><i>◇</i>484 ft² / 45 m²</span><span><i>◇</i>City View</span><span><i>◇</i>2 Guests</span></div><p class="p">Extra windows, extra light, and a lounge chair by the view.</p><a href="#booking" class="btn-line">Discover More</a></div></article>
-    </div>
-  </div>
-</section>
-<section class="ess">
-  <div class="center reveal" style="text-align:center;max-width:720px;margin:0 auto">
-    <p class="kicker">Included With Every Stay</p>
-    <h2 class="h2">In-Room Essentials &amp; Services</h2>
-  </div>
-  <div class="ess-grid">
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M3 30h42M8 30l4-14h24l4 14M12 30v6M36 30v6M14 22h20"/></svg><h4>Airport Transfer</h4><p>Private pick-up and drop-off, arranged before you arrive.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M14 42V20l10-12 10 12v22M10 42h28M20 42V30h8v12"/></svg><h4>Daily Housekeeping</h4><p>Fresh linen and a tidy space, every single day.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/><circle cx="24" cy="38" r="2"/></svg><h4>Fast Wi-Fi</h4><p>High-speed connection in every room and common area.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="3"/><circle cx="24" cy="26" r="9"/><path d="M14 12h4"/></svg><h4>Laundry Service</h4><p>Same-day washing, drying and pressing on request.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M8 30h32M12 30a12 12 0 0 1 24 0M24 18v-4M6 36h36"/></svg><h4>Breakfast in Bed</h4><p>Start slowly with a fresh breakfast delivered to your door.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3"/><path d="M19 34V14h7a6 6 0 0 1 0 12h-7"/></svg><h4>Private Parking</h4><p>Secure covered parking reserved for our guests.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M6 24h36M10 16v16M15 13v22M33 13v22M38 16v16"/></svg><h4>Fitness Centre</h4><p>Modern equipment, open from early morning to late night.</p></div>
-    <div class="ess-item reveal"><svg viewBox="0 0 48 48"><path d="M6 30c4 3 8 3 12 0s8-3 12 0 8 3 12 0M6 38c4 3 8 3 12 0s8-3 12 0 8 3 12 0M16 26V10a4 4 0 0 1 8 0M30 26V10a4 4 0 0 1 8 0M16 18h14"/></svg><h4>Rooftop Pool</h4><p>Swim above the city with a view that never gets old.</p></div>
-  </div>
-</section>
+<div class="mbar"><div><b id="mbTotal">RM 450</b><span id="mbSub">per night</span></div><button type="button" id="mbBtn" data-i18n="check">Book Now</button></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery"><button class="x" id="lbX" aria-label="Close">&times;</button><button class="nv pv" id="lbP" aria-label="Previous">&#8249;</button><div class="frame" id="lbF"></div><p id="lbC"></p><button class="nv nx" id="lbN" aria-label="Next">&#8250;</button></div>
+<template id="galT"><div data-i="0"><div class="ph ph3"></div><img src="images/house-1.jpg" alt="" onerror="this.remove()"></div><div data-i="1"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a35"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lg1" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#f6e6c8" stop-opacity=".5"/><stop offset="1" stop-color="#f6e6c8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wg1)"/><rect x="185" y="18" width="90" height="100" fill="#f6e6c8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lg1)"/><path d="M0 150h300v50H0z" fill="#4a3a2c"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#6b5847" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#d8d0c4"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/house-2.jpg" alt="" onerror="this.remove()"></div><div data-i="2"><div class="ph ph8"></div><img src="images/house-3.jpg" alt="" onerror="this.remove()"></div><div data-i="3"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a34"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lg2" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#e8efe6" stop-opacity=".5"/><stop offset="1" stop-color="#e8efe6" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wg2)"/><rect x="185" y="18" width="90" height="100" fill="#e8efe6" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lg2)"/><path d="M0 150h300v50H0z" fill="#3a3530"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#4f5f4c" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#cfc8bc"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/house-4.jpg" alt="" onerror="this.remove()"></div><div data-i="4"><div class="ph ph2"></div><img src="images/house-5.jpg" alt="" onerror="this.remove()"></div><div data-i="5"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f2a"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="lg3" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#wg3)"/><rect x="185" y="18" width="90" height="100" fill="#ffd9a8" opacity=".35"/><path d="M185 18h90v100h-90zM230 18v100M185 68h90" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><rect width="300" height="200" fill="url(#lg3)"/><path d="M0 150h300v50H0z" fill="#2c2622"/><rect x="30" y="85" width="160" height="45" rx="5" fill="#8a6a4a" opacity=".85"/><rect x="20" y="122" width="180" height="34" rx="3" fill="#e2d8c8"/><rect x="20" y="146" width="180" height="12" fill="#000" opacity=".25"/><rect x="45" y="106" width="52" height="24" rx="8" fill="#f1ece4"/><rect x="105" y="106" width="52" height="24" rx="8" fill="#e6dfd3"/><rect x="215" y="128" width="38" height="28" fill="#2a2420"/><path d="M234 128v-26" stroke="#c9b08a" stroke-width="2"/><path d="M223 102h22l-5-16h-12z" fill="#efe2c8"/><circle cx="234" cy="96" r="22" fill="#ffe7b8" opacity=".18"/></svg><img src="images/house-6.jpg" alt="" onerror="this.remove()"></div><div data-i="6"><div class="ph ph5"></div><img src="images/house-7.jpg" alt="" onerror="this.remove()"></div></template>
 
 <section class="split">
   <div class="l reveal"><p class="kicker">Our Location</p><h3 class="h3">Getting Here</h3><p class="p">Nest Homestay Residence<br>1250 West 6th Ave, New York, NY 10036<br>Tel: +1 212-555-6699<br>Email: information@nest.com</p><a href="#" class="btn-line">Get Directions</a></div>
@@ -526,6 +690,7 @@ body{background:var(--bg)}
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Ke atas"><svg viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></button>
+
 
 <div class="cal-ov" id="calOv" aria-hidden="true">
   <div class="cal" role="dialog" aria-modal="true" aria-label="Select dates">
@@ -560,15 +725,15 @@ body{background:var(--bg)}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to Nest, a luxury homestay in the heart of the city",title:"Your Next Boutique Apartments",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Your stay",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke Nest, homestay mewah di tengah bandar",title:"Pangsapuri Butik Anda Seterusnya",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tempoh menginap",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",noCharge:"You won't be charged yet",lgSel:"Check-in / Check-out",lgStay:"Your stay",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",noCharge:"Anda belum dicaj lagi",lgSel:"Daftar masuk / keluar",lgStay:"Tempoh menginap",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
     lang = b.dataset.lang;
     document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("on", x === b));
-    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+    document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
     const dc = document.querySelector("[data-check]"); if (dc) dc.textContent = t("check");
     renderGuests();
     langHooks.forEach(h => h());
@@ -639,6 +804,7 @@ body{background:var(--bg)}
     cal.view = new Date(cal.start.getFullYear(), cal.start.getMonth(), 1);
     calRender(); ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
   };
+  window.NEST = { BOOKED, HOL, ymd, parse, openCal: calOpen, t, lang: () => lang };
   const calClose = () => { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); };
   const calApply = () => {
     if (!(cal.start && cal.end)) return;
@@ -694,7 +860,7 @@ body{background:var(--bg)}
   $("#booking").addEventListener("submit", check);
   }
   const dcb = document.querySelector("[data-check]");
-  if (dcb) dcb.onclick = () => $("#booking") ? $("#booking").scrollIntoView({ behavior: "smooth", block: "center" }) : (location.href = "rooms.html");
+  if (dcb) dcb.onclick = () => $("#booking") ? $("#booking").scrollIntoView({ behavior: "smooth", block: "center" }) : (location.href = "accommodation.html#overview");
 
 
   /* ---- testimonials ---- */
@@ -740,14 +906,93 @@ body{background:var(--bg)}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   const top = $("#toTop");
-  addEventListener("scroll", () => top.classList.toggle("show", scrollY > 600), { passive: true });
-  top.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  if (top) addEventListener("scroll", () => top.classList.toggle("show", scrollY > 600), { passive: true });
+  if (top) top.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
   /* ---- drawer ---- */
   $("#burger").onclick = () => document.body.classList.add("drawer-open");
   document.querySelectorAll("[data-close]").forEach(el => el.onclick = () => document.body.classList.remove("drawer-open"));
   document.addEventListener("keydown", e => e.key === "Escape" && document.body.classList.remove("drawer-open"));
 })();
+</script>
+<script>
+{
+  const N = window.NEST, $ = s => document.querySelector(s);
+  const RATE = { wd: 450, we: 550, hol: 650 }, CLEAN = 80, DEP = 200;
+  const kind = d => N.HOL[N.ymd(d)] ? "hol" : ([5, 6].includes(d.getDay()) ? "we" : "wd");
+  const rm = n => "RM " + n.toLocaleString("en-MY");
+  const LBL = { en: { wd: "Weekday", we: "Weekend", hol: "Holiday", n: "night", ns: "nights", clean: "Cleaning fee", tot: "Total", dep: "Refundable deposit (paid on arrival)", per: "per night" },
+                bm: { wd: "Hari biasa", we: "Hujung minggu", hol: "Cuti", n: "malam", ns: "malam", clean: "Caj pembersihan", tot: "Jumlah", dep: "Deposit (dipulangkan, bayar semasa tiba)", per: "semalam" } };
+  const calc = () => {
+    const L = LBL[N.lang()], a = N.parse($("#checkin").value), b = N.parse($("#checkout").value);
+    const c = { wd: [0, 0], we: [0, 0], hol: [0, 0] }; let nights = 0, sum = 0;
+    for (const x = new Date(a); x < b; x.setDate(x.getDate() + 1)) { const k = kind(x); c[k][0]++; c[k][1] += RATE[k]; nights++; sum += RATE[k]; }
+    let h = "";
+    for (const k of ["wd", "we", "hol"]) if (c[k][0]) h += `<div><span>${L[k]} · ${rm(RATE[k])} × ${c[k][0]} ${c[k][0] > 1 ? L.ns : L.n}</span><span>${rm(c[k][1])}</span></div>`;
+    h += `<div><span>${L.clean}</span><span>${rm(CLEAN)}</span></div>`;
+    h += `<div class="tot"><span>${L.tot} (${nights} ${nights > 1 ? L.ns : L.n})</span><span>${rm(sum + CLEAN)}</span></div>`;
+    h += `<div class="dep"><span>${L.dep}</span><span>${rm(DEP)}</span></div>`;
+    $("#bkLines").innerHTML = h;
+    $("#mbTotal").textContent = rm(sum + CLEAN); $("#mbSub").textContent = `${nights} ${nights > 1 ? L.ns : L.n} · ${$("#guestTxt").textContent}`;
+  };
+  const mo = new MutationObserver(calc);
+  ["#inTxt", "#outTxt", "#guestTxt"].forEach(id => mo.observe($(id), { childList: true, characterData: true, subtree: true }));
+  calc();
+
+  /* inline availability calendar */
+  const MN = { en:["January","February","March","April","May","June","July","August","September","October","November","December"], bm:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"] };
+  const DN = { en:["MON","TUE","WED","THU","FRI","SAT","SUN"], bm:["ISN","SEL","RAB","KHA","JUM","SAB","AHD"] };
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  let view = new Date(t0.getFullYear(), t0.getMonth(), 1);
+  const ICO = '<svg class="cal-ico" viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="2"/><path d="M4 12h22M10 3v6M20 3v6M9 16h2M14 16h2M19 16h2M9 21h2M14 21h2M19 21h2"/></svg>';
+  const av = () => {
+    const L = N.lang(); let h = "";
+    for (let k = 0; k < 2; k++) {
+      const m = new Date(view.getFullYear(), view.getMonth() + k, 1);
+      const nav = k === 0 ? `<button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month" ${view <= new Date(t0.getFullYear(), t0.getMonth(), 1) ? "disabled" : ""}>&#8249;</button>` : `<button type="button" class="cal-nav" data-nav="1" aria-label="Next month">&#8250;</button>`;
+      h += `<div class="cal-m"><div class="cal-head">${nav}${ICO}<div class="ttl">${MN[L][m.getMonth()]}<b>${m.getFullYear()}</b></div></div><div class="cal-grid">${DN[L].map(d => `<div class="cal-dow">${d}</div>`).join("")}`;
+      const off = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < Math.ceil((off + days) / 7) * 7; i++) {
+        const d = new Date(m.getFullYear(), m.getMonth(), i - off + 1);
+        if (d.getMonth() !== m.getMonth()) { h += `<button type="button" class="cal-d other" tabindex="-1" disabled></button>`; continue; }
+        const key = N.ymd(d), bk = N.BOOKED.has(key), past = d < t0, c = ["cal-d"];
+        if (past) c.push("past"); if (bk) c.push("booked"); if (N.HOL[key]) c.push("holiday"); if (+d === +t0) c.push("today");
+        h += `<button type="button" class="${c.join(" ")}" data-d="${key}" ${past || bk ? "disabled" : ""} title="${N.HOL[key] || ""}">${String(d.getDate()).padStart(2, "0")}${past || bk ? "" : `<small>${RATE[kind(d)]}</small>`}</button>`;
+      }
+      h += "</div></div>";
+    }
+    $("#avMonths").innerHTML = h;
+  };
+  $("#avMonths").addEventListener("click", e => {
+    const nb = e.target.closest("[data-nav]");
+    if (nb) { view = new Date(view.getFullYear(), view.getMonth() + +nb.dataset.nav, 1); return av(); }
+    const b = e.target.closest("[data-d]"); if (!b) return;
+    const d = N.parse(b.dataset.d), nx = new Date(d); nx.setDate(nx.getDate() + 1);
+    $("#checkin").value = N.ymd(d); $("#checkout").value = N.ymd(nx);
+    N.openCal("out");
+  });
+  av();
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setTimeout(() => { av(); calc(); }, 0)));
+
+  /* amenities toggle */
+  $("#amMore").onclick = () => { const g = $("#amGrid"); g.classList.toggle("all"); $("#amMore").textContent = g.classList.contains("all") ? "Show less" : "Show all " + g.children.length + " amenities"; };
+
+  /* gallery lightbox */
+  const G = [{n:"Living Room",i:0},{n:"Master Bedroom",i:1},{n:"Kitchen & Dining",i:2},{n:"Bedroom 2",i:3},{n:"Bathroom",i:4},{n:"Bedroom 3",i:5},{n:"Exterior & Garden",i:6}], T = $("#galT").content, lb = $("#lb"); let gi = 0;
+  const show = i => { gi = (i + G.length) % G.length; const f = $("#lbF"); f.innerHTML = ""; f.append(...T.querySelector(`[data-i="${gi}"]`).cloneNode(true).childNodes); $("#lbC").textContent = `${G[gi].n} · ${gi + 1} / ${G.length}`; };
+  document.querySelectorAll(".gal [data-i]").forEach(b => b.onclick = () => { show(+b.dataset.i); lb.classList.add("open"); });
+  $("#lbX").onclick = () => lb.classList.remove("open"); $("#lbP").onclick = () => show(gi - 1); $("#lbN").onclick = () => show(gi + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") lb.classList.remove("open"); if (e.key === "ArrowLeft") show(gi - 1); if (e.key === "ArrowRight") show(gi + 1); });
+
+  /* sub-nav highlight */
+  const links = [...document.querySelectorAll(".subnav a")];
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".acc-sec").forEach(s => so.observe(s));
+
+  /* mobile bar */
+  $("#mbBtn").onclick = () => $("#bkCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 </script>
 </body>
 </html>

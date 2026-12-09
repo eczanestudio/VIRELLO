@@ -385,7 +385,7 @@ body{background:var(--bg)}
 <div class="overlay" data-close></div>
 <aside class="drawer" aria-label="Menu">
   <button class="close" data-close aria-label="Tutup">&times;</button>
-  <a href="nest.html">Home</a><a href="rooms.html">Rooms</a><a href="amenities.html">Amenities</a><a href="activities.html">Activities</a>
+  <a href="nest.html">Home</a><a href="accommodation.html">Accommodation</a><a href="explore.html">Explore</a>
   <p>1250 West 6th Ave, New York, NY 10036, United States<br>Tel: +1 212 555 6688<br>booking@nest.com</p>
 </aside>
 
@@ -403,12 +403,11 @@ body{background:var(--bg)}
     <div class="nav-left">
       <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span></button>
       <ul class="menu">
-        <li class="active"><a href="nest.html">Home <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="nest.html">Homepage</a><a href="rooms.html">Our Rooms</a><a href="amenities.html">Amenities</a></div></li>
-        <li><a href="rooms.html">Rooms <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="rooms.html#suites">Signature Suites</a><a href="rooms.html#family">Family Apartments</a><a href="rooms.html#studios">Cozy Studios</a></div></li>
-        <li><a href="amenities.html">Pages <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
-          <div class="sub"><a href="amenities.html">Amenities &amp; Services</a><a href="activities.html">Local Activities</a></div></li>
+        <li class="active"><a href="nest.html">Home</a></li>
+        <li><a href="accommodation.html">Accommodation <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="accommodation.html#overview">Overview</a><a href="accommodation.html#gallery">Gallery</a><a href="accommodation.html#amenities">Amenities</a><a href="accommodation.html#availability">Availability &amp; Rates</a><a href="accommodation.html#rules">House Rules</a><a href="accommodation.html#location">Location</a><a href="accommodation.html#reviews">Reviews</a></div></li>
+        <li><a href="explore.html">Explore <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a>
+          <div class="sub"><a href="explore.html">All Places</a><a href="explore.html#culture">Arts &amp; Culture</a><a href="explore.html#food">Food &amp; Dining</a><a href="explore.html#nature">Nature &amp; Outdoor</a><a href="explore.html#night">Nightlife</a></div></li>
       </ul>
     </div>
 
@@ -563,6 +562,7 @@ body{background:var(--bg)}
     cal.view = new Date(cal.start.getFullYear(), cal.start.getMonth(), 1);
     calRender(); ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
   };
+  window.NEST = { BOOKED, HOL, ymd, parse, openCal: calOpen, t, lang: () => lang };
   const calClose = () => { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); };
   const calApply = () => {
     if (!(cal.start && cal.end)) return;
@@ -618,7 +618,7 @@ body{background:var(--bg)}
   $("#booking").addEventListener("submit", check);
   }
   const dcb = document.querySelector("[data-check]");
-  if (dcb) dcb.onclick = () => $("#booking") ? $("#booking").scrollIntoView({ behavior: "smooth", block: "center" }) : (location.href = "rooms.html");
+  if (dcb) dcb.onclick = () => $("#booking") ? $("#booking").scrollIntoView({ behavior: "smooth", block: "center" }) : (location.href = "accommodation.html#overview");
 
 
   /* ---- testimonials ---- */
