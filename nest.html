@@ -13,8 +13,8 @@
   --line:rgba(201,169,106,.75);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:Jost,sans-serif;color:#fff;background:#1d1712;overflow-x:hidden}
+html,body{min-height:100%}
+body{font-family:Jost,sans-serif;color:#fff;background:#1d1712;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 
@@ -378,6 +378,17 @@ body{background:var(--bg)}
   .ess-grid{grid-template-columns:1fr 1fr}.ess-item{padding:30px 20px}
   .am{padding:80px 20px}.am .grid{grid-template-columns:1fr;gap:50px}.am.flip .pair{order:0}.pair{height:380px}
 }
+
+/* ---------- STICKY HEADER ---------- */
+.nav.stuck{position:fixed;top:0;left:0;right:0;z-index:45;padding:12px 90px;background:rgba(22,17,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,184,135,.2);animation:navIn .35s ease}
+@keyframes navIn{from{transform:translateY(-100%)}to{transform:none}}
+.nav.stuck .logo .word{font-size:22px}
+.nav.stuck .logo .stars{display:none}
+.nav.stuck .logo .sub-brand{margin-top:5px;padding-top:4px;font-size:8px}
+.nav.stuck .btn-outline{padding:10px 20px;font-size:14px}
+.nav.stuck .sub{top:calc(100% + 14px)}
+body.has-stuck .subnav{top:var(--navh,70px)}
+@media (max-width:1024px){.nav.stuck{padding:10px 20px}}
 </style>
 </head>
 <body>
@@ -666,6 +677,22 @@ body{background:var(--bg)}
   const top = $("#toTop");
   if (top) addEventListener("scroll", () => top.classList.toggle("show", scrollY > 600), { passive: true });
   if (top) top.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+
+  /* ---- sticky header ---- */
+  const navEl = document.querySelector("header.nav"), heroEl = document.querySelector(".hero");
+  if (navEl && heroEl) {
+    const tb = document.querySelector(".topbar");
+    const stick = () => {
+      const lim = (tb && getComputedStyle(tb).display !== "none" ? tb.offsetHeight : 0) + 20;
+      const on = scrollY > lim;
+      if (on && navEl.classList.contains("stuck")) document.body.style.setProperty("--navh", navEl.offsetHeight + "px");
+      if (on === navEl.classList.contains("stuck")) return;
+      if (on) { heroEl.style.paddingTop = navEl.offsetHeight + "px"; navEl.classList.add("stuck"); document.body.classList.add("has-stuck"); requestAnimationFrame(() => document.body.style.setProperty("--navh", navEl.getBoundingClientRect().height + "px")); }
+      else { navEl.classList.remove("stuck"); heroEl.style.paddingTop = ""; document.body.classList.remove("has-stuck"); }
+    };
+    addEventListener("scroll", stick, { passive: true }); stick();
+  }
 
   /* ---- drawer ---- */
   $("#burger").onclick = () => document.body.classList.add("drawer-open");
