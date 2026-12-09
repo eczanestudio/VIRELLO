@@ -113,11 +113,11 @@ body.drawer-open .drawer{transform:none}
 .cal-f span{display:block;font-size:14px;font-weight:500;color:#E2B887;margin-bottom:8px}
 .cal-f b{display:inline-block;min-width:118px;padding:8px 14px;border:1.5px solid #f3e6d4;border-radius:7px;font-weight:500;font-size:16px;letter-spacing:.5px;text-align:center;transition:.2s}
 .cal-f.on b{border-color:#E2B887;background:rgba(226,184,135,.15)}
-.cal-flex{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:rgba(243,230,212,.75);cursor:pointer}
+.cal-flex-unused{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:rgba(243,230,212,.75);cursor:pointer}
 .cal-flex input{appearance:none;width:16px;height:16px;border:1.5px solid rgba(243,230,212,.7);border-radius:4px;display:grid;place-content:center;margin:0}
 .cal-flex input:checked{background:#E2B887;border-color:#E2B887}
 .cal-flex input:checked::after{content:"✓";font-size:11px;color:#2b2118;font-weight:700}
-.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:34px}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:30px}
 .cal-head{display:flex;align-items:center;gap:22px;height:40px;margin-bottom:22px}
 .cal-m:nth-child(2) .cal-head{flex-direction:row-reverse}
 .cal-head .ttl{flex:1;font-size:19px;font-weight:500;text-align:center}
@@ -135,7 +135,18 @@ body.drawer-open .drawer{transform:none}
 .cal-d.range{background:#E2B887;color:#2b2118}
 .cal-d.start,.cal-d.end{background:#FBEAD2;color:#2b2118;box-shadow:0 0 0 2px #FBEAD2,0 0 0 3px #E2B887}
 .cal-d.today:not(.start):not(.end){outline:1px solid #E2B887;outline-offset:-1px}
-.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(226,184,135,.2)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:28px;font-size:13px;color:rgba(243,230,212,.85)}
+.cal-legend span{display:flex;align-items:center;gap:9px}.cal-legend em{font-style:normal}
+.cal-legend i{width:18px;height:18px;border-radius:5px;flex:none}
+.lg-av{background:rgba(74,56,40,.9)}
+.lg-sel{background:#FBEAD2;box-shadow:0 0 0 1.5px #E2B887}
+.lg-stay{background:#E2B887}
+.lg-hol{background:rgba(74,56,40,.9);box-shadow:inset 0 -4px 0 #d9826b}
+.lg-bk,.cal-d.booked{background:repeating-linear-gradient(135deg,rgba(40,30,22,.95) 0 5px,rgba(90,70,52,.9) 5px 7px)}
+.lg-na{background:rgba(120,104,90,.35)}
+.cal-d.holiday{box-shadow:inset 0 -4px 0 #d9826b}
+.cal-d.booked{color:rgba(243,230,212,.4);text-decoration:line-through}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(226,184,135,.2)}
 .cal-foot span{font-size:14px;color:rgba(243,230,212,.8)}
 .cal-done{padding:11px 30px;border-radius:7px;background:#E2B887;color:#2b2118;font-weight:600;font-size:15px;transition:.2s}
 .cal-done:hover{background:#FBEAD2}
@@ -514,8 +525,15 @@ body{background:var(--bg)}
       <div class="cal-f" data-f="in"><span data-i18n="in">Check In</span><b id="calIn">—</b></div>
       <div class="cal-f" data-f="out"><span data-i18n="out">Check Out</span><b id="calOut">—</b></div>
     </div>
-    <label class="cal-flex"><input type="checkbox" id="calFlex"> <span data-i18n="flex">Flexible dates (+/- 3 days)</span></label>
     <div class="cal-months" id="calMonths"></div>
+    <div class="cal-legend">
+      <span><i class="lg-av"></i><em data-i18n="lgAv">Available</em></span>
+      <span><i class="lg-sel"></i><em data-i18n="lgSel">Check-in / Check-out</em></span>
+      <span><i class="lg-stay"></i><em data-i18n="lgStay">Your stay</em></span>
+      <span><i class="lg-hol"></i><em data-i18n="lgHol">Public holiday</em></span>
+      <span><i class="lg-bk"></i><em data-i18n="lgBk">Fully booked</em></span>
+      <span><i class="lg-na"></i><em data-i18n="lgNa">Unavailable</em></span>
+    </div>
     <div class="cal-foot"><span id="calNights"></span><button type="button" class="cal-done" id="calDone" data-i18n="done">Done</button></div>
   </div>
 </div>
@@ -533,8 +551,8 @@ body{background:var(--bg)}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to Nest, a luxury homestay in the heart of the city",title:"Your Next Boutique Apartments",in:"Check In",out:"Check Out",guests:"Guests",check:"Check Availability",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",flex:"Flexible dates (+/- 3 days)",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke Nest, homestay mewah di tengah bandar",title:"Pangsapuri Butik Anda Seterusnya",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",flex:"Tarikh fleksibel (+/- 3 hari)",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to Nest, a luxury homestay in the heart of the city",title:"Your Next Boutique Apartments",in:"Check In",out:"Check Out",guests:"Guests",check:"Check Availability",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Your stay",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke Nest, homestay mewah di tengah bandar",title:"Pangsapuri Butik Anda Seterusnya",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tempoh menginap",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
@@ -567,6 +585,9 @@ body{background:var(--bg)}
   const D = { en:["MON","TUE","WED","THU","FRI","SAT","SUN"], bm:["ISN","SEL","RAB","KHA","JUM","SAB","AHD"] };
   const ICO = '<svg class="cal-ico" viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="2"/><path d="M4 12h22M10 3v6M20 3v6M9 16h2M14 16h2M19 16h2M9 21h2M14 21h2M19 21h2"/></svg>';
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  /* Contoh data: tarikh penuh ditempah & cuti umum (akan diganti dengan data sistem NEST) */
+  const BOOKED = new Set([5, 6, 7, 15, 16, 24, 25, 26, 33, 41, 42].map(n => ymd(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n))));
+  const HOL = { "2026-12-25":"Hari Krismas", "2027-01-01":"Tahun Baru", "2027-02-01":"Hari Wilayah Persekutuan", "2027-02-06":"Tahun Baru Cina", "2027-02-07":"Tahun Baru Cina", "2027-05-01":"Hari Pekerja", "2027-08-31":"Hari Kebangsaan", "2027-09-16":"Hari Malaysia", "2027-12-25":"Hari Krismas" };
   const cal = { start: null, end: null, pick: "in", view: new Date(t0.getFullYear(), t0.getMonth(), 1) };
   const ov = $("#calOv");
   const calRender = () => {
@@ -590,12 +611,15 @@ body{background:var(--bg)}
         const d = new Date(m.getFullYear(), m.getMonth(), i - off + 1);
         if (d.getMonth() !== m.getMonth()) { h += `<button type="button" class="cal-d other" tabindex="-1" disabled></button>`; continue; }
         const c = ["cal-d"], tm = +d;
+        const key = ymd(d), bk = BOOKED.has(key);
         if (d < t0) c.push("past");
+        if (bk) c.push("booked");
+        if (HOL[key]) c.push("holiday");
         if (tm === +t0) c.push("today");
         if (cal.start && tm === +cal.start) c.push("start");
         if (cal.end && tm === +cal.end) c.push("end");
         if (cal.start && cal.end && d > cal.start && d < cal.end) c.push("range");
-        h += `<button type="button" class="${c.join(" ")}" data-d="${ymd(d)}" ${d < t0 ? "disabled" : ""}>${pad(d.getDate())}</button>`;
+        h += `<button type="button" class="${c.join(" ")}" data-d="${key}" ${d < t0 || bk ? "disabled" : ""} title="${bk ? t("lgBk") : (HOL[key] || "")}">${pad(d.getDate())}</button>`;
       }
       h += "</div></div>";
     }
@@ -617,7 +641,10 @@ body{background:var(--bg)}
     const b = e.target.closest("[data-d]"); if (!b) return;
     const d = parse(b.dataset.d);
     if (cal.pick === "in" || !cal.start || d <= cal.start) { cal.start = d; cal.end = null; cal.pick = "out"; }
-    else { cal.end = d; cal.pick = "in"; calRender(); return setTimeout(calApply, 350); }
+    else {
+      for (let x = new Date(cal.start); x < d; x.setDate(x.getDate() + 1)) if (BOOKED.has(ymd(x))) { toast(t("clash")); cal.start = d; cal.end = null; cal.pick = "out"; return calRender(); }
+      cal.end = d; cal.pick = "in"; calRender(); return setTimeout(calApply, 350);
+    }
     calRender();
   });
   document.querySelectorAll(".cal-f").forEach(f => f.onclick = () => { cal.pick = f.dataset.f; calRender(); });
