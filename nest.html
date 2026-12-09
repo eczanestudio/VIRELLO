@@ -103,6 +103,52 @@ body.drawer-open .drawer{transform:none}
 .home-title{margin:26px 0 14px;max-width:none}
 .tagline{font-family:Marcellus,serif;font-size:26px;letter-spacing:.5px;color:var(--gold);margin-bottom:50px}
 .logo .sub-brand{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(197,164,126,.45);font-family:Jost,sans-serif;font-size:9.5px;font-weight:500;letter-spacing:3.2px;text-transform:uppercase;color:#fff;opacity:.9}
+
+/* ---------- DATE PICKER ---------- */
+.cal-ov{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,7,4,.45);opacity:0;visibility:hidden;transition:.3s}
+.cal-ov.open{opacity:1;visibility:visible}
+.cal{position:relative;width:min(900px,100%);max-height:calc(100vh - 40px);overflow:auto;background:rgba(36,26,18,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(226,184,135,.25);padding:40px 44px 34px;color:#f3e6d4;transform:translateY(16px);transition:.3s}
+.cal-ov.open .cal{transform:none}
+.cal-x{position:absolute;top:22px;right:26px;width:36px;height:36px;font-size:30px;line-height:1;color:#f3e6d4;font-weight:300}
+.cal-top{display:flex;gap:46px;flex-wrap:wrap}
+.cal-f{cursor:pointer}
+.cal-f span{display:block;font-size:14px;font-weight:500;color:#E2B887;margin-bottom:8px}
+.cal-f b{display:inline-block;min-width:118px;padding:8px 14px;border:1.5px solid #f3e6d4;border-radius:7px;font-weight:500;font-size:16px;letter-spacing:.5px;text-align:center;transition:.2s}
+.cal-f.on b{border-color:#E2B887;background:rgba(226,184,135,.15)}
+.cal-flex{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:rgba(243,230,212,.75);cursor:pointer}
+.cal-flex input{appearance:none;width:16px;height:16px;border:1.5px solid rgba(243,230,212,.7);border-radius:4px;display:grid;place-content:center;margin:0}
+.cal-flex input:checked{background:#E2B887;border-color:#E2B887}
+.cal-flex input:checked::after{content:"✓";font-size:11px;color:#2b2118;font-weight:700}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:34px}
+.cal-head{display:flex;align-items:center;gap:22px;height:40px;margin-bottom:22px}
+.cal-m:nth-child(2) .cal-head{flex-direction:row-reverse}
+.cal-head .ttl{flex:1;font-size:19px;font-weight:500;text-align:center}
+.cal-head .ttl b{font-weight:500;margin-left:12px}
+.cal-nav{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:#f3e6d4;font-size:20px}
+.cal-nav:hover{background:rgba(226,184,135,.18)}
+.cal-nav:disabled{opacity:.25;cursor:default;background:none}
+.cal-ico{width:30px;height:30px;stroke:#E2B887;fill:none;stroke-width:1.4}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.cal-dow{height:38px;display:grid;place-items:center;border-radius:7px;background:#E2B887;color:#2b2118;font-size:12.5px;font-weight:600;margin-bottom:16px}
+.cal-d{height:38px;border-radius:7px;display:grid;place-items:center;font-size:15px;font-weight:500;background:rgba(74,56,40,.9);color:#f3e6d4;transition:.15s}
+.cal-d:hover:not(:disabled){background:#a27e57}
+.cal-d:disabled{background:rgba(120,104,90,.35);color:rgba(243,230,212,.35);cursor:default}
+.cal-d.other{visibility:hidden}
+.cal-d.range{background:#E2B887;color:#2b2118}
+.cal-d.start,.cal-d.end{background:#FBEAD2;color:#2b2118;box-shadow:0 0 0 2px #FBEAD2,0 0 0 3px #E2B887}
+.cal-d.today:not(.start):not(.end){outline:1px solid #E2B887;outline-offset:-1px}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(226,184,135,.2)}
+.cal-foot span{font-size:14px;color:rgba(243,230,212,.8)}
+.cal-done{padding:11px 30px;border-radius:7px;background:#E2B887;color:#2b2118;font-weight:600;font-size:15px;transition:.2s}
+.cal-done:hover{background:#FBEAD2}
+.cal-done:disabled{opacity:.4;cursor:default}
+@media (max-width:760px){
+  .cal{padding:30px 20px 24px}
+  .cal-top{gap:16px}.cal-f b{min-width:120px;font-size:15px}
+  .cal-months{grid-template-columns:1fr;gap:34px}
+  .cal-m:nth-child(2) .cal-head{flex-direction:row}
+  .cal-grid{gap:6px}.cal-d,.cal-dow{height:36px;font-size:13px}
+}
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1200px){h1{font-size:60px}.topbar,.nav{padding-left:50px;padding-right:50px}}
 @media (max-width:1024px){
@@ -365,12 +411,12 @@ body{background:var(--bg)}
       <label class="field">
         <span class="lbl" data-i18n="in">Check In</span>
         <span class="val"><span id="inTxt"></span><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff"/></svg></span>
-        <input type="date" id="checkin">
+        <input type="hidden" id="checkin">
       </label>
       <label class="field">
         <span class="lbl" data-i18n="out">Check Out</span>
         <span class="val"><span id="outTxt"></span><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#fff"/></svg></span>
-        <input type="date" id="checkout">
+        <input type="hidden" id="checkout">
       </label>
       <div class="field" id="guestsField">
         <span class="lbl" data-i18n="guests">Guests</span>
@@ -385,21 +431,34 @@ body{background:var(--bg)}
   </main>
 </section>
 
+<div class="cal-ov" id="calOv" aria-hidden="true">
+  <div class="cal" role="dialog" aria-modal="true" aria-label="Select dates">
+    <button class="cal-x" id="calX" aria-label="Close">&times;</button>
+    <div class="cal-top">
+      <div class="cal-f" data-f="in"><span data-i18n="in">Check In</span><b id="calIn">—</b></div>
+      <div class="cal-f" data-f="out"><span data-i18n="out">Check Out</span><b id="calOut">—</b></div>
+    </div>
+    <label class="cal-flex"><input type="checkbox" id="calFlex"> <span data-i18n="flex">Flexible dates (+/- 3 days)</span></label>
+    <div class="cal-months" id="calMonths"></div>
+    <div class="cal-foot"><span id="calNights"></span><button type="button" class="cal-done" id="calDone" data-i18n="done">Done</button></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const fmt = d => d.toISOString().slice(0, 10);
+  const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
   const toast = msg => { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3000); };
   let renderGuests = () => {};
+  const langHooks = [];
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Check Availability",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Check Availability",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",flex:"Flexible dates (+/- 3 days)",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",flex:"Tarikh fleksibel (+/- 3 hari)",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
@@ -409,6 +468,7 @@ body{background:var(--bg)}
     document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
     const dc = document.querySelector("[data-check]"); if (dc) dc.textContent = t("check");
     renderGuests();
+    langHooks.forEach(h => h());
   });
 
   if ($("#booking")) {
@@ -417,11 +477,82 @@ body{background:var(--bg)}
   const today = new Date();
   ci.value = fmt(today); co.value = fmt(addDays(today, 1));
   ci.min = fmt(today);
-  const renderDates = () => { $("#inTxt").textContent = ci.value; $("#outTxt").textContent = co.value; co.min = fmt(addDays(new Date(ci.value), 1)); };
+  const renderDates = () => { $("#inTxt").textContent = ci.value; $("#outTxt").textContent = co.value;  };
   ci.addEventListener("change", () => { if (co.value <= ci.value) co.value = fmt(addDays(new Date(ci.value), 1)); renderDates(); });
   co.addEventListener("change", renderDates);
-  [ci, co].forEach(i => i.addEventListener("click", () => i.showPicker && i.showPicker()));
   renderDates();
+
+  /* ---- date picker ---- */
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = s => { const [a, b, c] = s.split("-").map(Number); return new Date(a, b - 1, c); };
+  const dmy = d => d ? `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}` : "—";
+  const M = { en:["January","February","March","April","May","June","July","August","September","October","November","December"], bm:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"] };
+  const D = { en:["MON","TUE","WED","THU","FRI","SAT","SUN"], bm:["ISN","SEL","RAB","KHA","JUM","SAB","AHD"] };
+  const ICO = '<svg class="cal-ico" viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="2"/><path d="M4 12h22M10 3v6M20 3v6M9 16h2M14 16h2M19 16h2M9 21h2M14 21h2M19 21h2"/></svg>';
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const cal = { start: null, end: null, pick: "in", view: new Date(t0.getFullYear(), t0.getMonth(), 1) };
+  const ov = $("#calOv");
+  const calRender = () => {
+    const L = lang;
+    $("#calIn").textContent = dmy(cal.start); $("#calOut").textContent = dmy(cal.end);
+    document.querySelectorAll(".cal-f").forEach(f => f.classList.toggle("on", f.dataset.f === cal.pick));
+    const n = cal.start && cal.end ? Math.round((cal.end - cal.start) / 864e5) : 0;
+    $("#calNights").textContent = n ? (L === "bm" ? `${n} malam` : `${n} night${n > 1 ? "s" : ""}`) : (cal.pick === "in" ? t("pickIn") : t("pickOut"));
+    $("#calDone").disabled = !n;
+    let h = "";
+    for (let k = 0; k < 2; k++) {
+      const m = new Date(cal.view.getFullYear(), cal.view.getMonth() + k, 1);
+      const nav = k === 0
+        ? `<button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month" ${cal.view <= new Date(t0.getFullYear(), t0.getMonth(), 1) ? "disabled" : ""}>&#8249;</button>`
+        : `<button type="button" class="cal-nav" data-nav="1" aria-label="Next month">&#8250;</button>`;
+      h += `<div class="cal-m"><div class="cal-head">${nav}${ICO}<div class="ttl">${M[L][m.getMonth()]}<b>${m.getFullYear()}</b></div></div><div class="cal-grid">`;
+      h += D[L].map(d => `<div class="cal-dow">${d}</div>`).join("");
+      const off = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      const cells = Math.ceil((off + days) / 7) * 7;
+      for (let i = 0; i < cells; i++) {
+        const d = new Date(m.getFullYear(), m.getMonth(), i - off + 1);
+        if (d.getMonth() !== m.getMonth()) { h += `<button type="button" class="cal-d other" tabindex="-1" disabled></button>`; continue; }
+        const c = ["cal-d"], tm = +d;
+        if (d < t0) c.push("past");
+        if (tm === +t0) c.push("today");
+        if (cal.start && tm === +cal.start) c.push("start");
+        if (cal.end && tm === +cal.end) c.push("end");
+        if (cal.start && cal.end && d > cal.start && d < cal.end) c.push("range");
+        h += `<button type="button" class="${c.join(" ")}" data-d="${ymd(d)}" ${d < t0 ? "disabled" : ""}>${pad(d.getDate())}</button>`;
+      }
+      h += "</div></div>";
+    }
+    $("#calMonths").innerHTML = h;
+  };
+  const calOpen = which => {
+    cal.start = parse(ci.value); cal.end = parse(co.value); cal.pick = which;
+    cal.view = new Date(cal.start.getFullYear(), cal.start.getMonth(), 1);
+    calRender(); ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
+  };
+  const calClose = () => { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); };
+  const calApply = () => {
+    if (!(cal.start && cal.end)) return;
+    ci.value = ymd(cal.start); co.value = ymd(cal.end); renderDates(); calClose();
+  };
+  $("#calMonths").addEventListener("click", e => {
+    const nb = e.target.closest("[data-nav]");
+    if (nb) { cal.view = new Date(cal.view.getFullYear(), cal.view.getMonth() + +nb.dataset.nav, 1); return calRender(); }
+    const b = e.target.closest("[data-d]"); if (!b) return;
+    const d = parse(b.dataset.d);
+    if (cal.pick === "in" || !cal.start || d <= cal.start) { cal.start = d; cal.end = null; cal.pick = "out"; }
+    else { cal.end = d; cal.pick = "in"; calRender(); return setTimeout(calApply, 350); }
+    calRender();
+  });
+  document.querySelectorAll(".cal-f").forEach(f => f.onclick = () => { cal.pick = f.dataset.f; calRender(); });
+  $("#calX").onclick = calClose; $("#calDone").onclick = calApply;
+  ov.addEventListener("click", e => { if (e.target === ov) calClose(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("open")) calClose(); });
+  [["#checkin", "in"], ["#checkout", "out"]].forEach(([id, w]) => {
+    const f = $(id).closest(".field");
+    f.addEventListener("click", e => { e.preventDefault(); calOpen(w); });
+  });
+  langHooks.push(() => ov.classList.contains("open") && calRender());
 
   /* ---- guests ---- */
   const g = { adults: 1, children: 0 };
