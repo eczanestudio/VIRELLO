@@ -419,6 +419,17 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 .logo .mark{display:block;width:54px;height:42px;color:var(--gold);margin:0 auto 6px}
 .nav.stuck .logo .mark{width:40px;height:31px;margin-bottom:4px}
 @media (max-width:1024px){.logo .mark{width:42px;height:33px;margin-bottom:4px}}
+/* ---------- prices in calendar ---------- */
+.cal-d{height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;line-height:1}
+.cal-d small{font-size:10px;font-weight:500;letter-spacing:.2px}
+.cal-d.k-wd small{color:#cbbfae}
+.cal-d.k-we small{color:#E2B887}
+.cal-d.k-hol small{color:#f09a82}
+.cal-d.start small,.cal-d.end small,.cal-d.range small{color:#2b2118;opacity:.8}
+.cal-prices{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 6px;font-size:13px;font-weight:600}
+.cal-prices em{font-style:normal;font-weight:400;color:rgba(243,230,212,.75);margin-left:4px}
+.cal-prices .p-wd{color:#cbbfae}.cal-prices .p-we{color:#E2B887}.cal-prices .p-hol{color:#f09a82}
+@media (max-width:760px){.cal-d{height:44px}.cal-d small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -505,6 +516,8 @@ body.has-stuck .subnav{top:var(--navh,70px)}
       <span><i class="lg-bk"></i><em data-i18n="lgBk">Booked</em></span>
       <span><i class="lg-na"></i><em data-i18n="lgNa">Unavailable</em></span>
     </div>
+    <div class="cal-prices"><span class="p-wd">RM 450 <em data-i18n="pWd">Weekday</em></span><span class="p-we">RM 550 <em data-i18n="pWe">Weekend (Fri–Sun)</em></span><span class="p-hol">RM 650 <em data-i18n="pHol">Public holiday</em></span>
+    </div>
     <div class="cal-foot"><span id="calNights"></span><button type="button" class="cal-done" id="calDone" data-i18n="done">Done</button></div>
   </div>
 </div>
@@ -522,8 +535,8 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Booked",lgNa:"Unavailable",clash:"Your stay includes booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang telah ditempah. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Booked",lgNa:"Unavailable",pWd:"Weekday",pWe:"Weekend (Fri–Sun)",pHol:"Public holiday",clash:"Your stay includes booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Ditempah",lgNa:"Tidak tersedia",pWd:"Hari biasa",pWe:"Hujung minggu (Jum–Ahd)",pHol:"Cuti umum",clash:"Tempoh menginap merangkumi tarikh yang telah ditempah. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
@@ -559,6 +572,9 @@ body.has-stuck .subnav{top:var(--navh,70px)}
   /* Contoh data: tarikh penuh ditempah & cuti umum (akan diganti dengan data sistem NEST) */
   const BOOKED = new Set([5, 6, 7, 15, 16, 24, 25, 26, 33, 41, 42].map(n => ymd(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n))));
   const HOL = { "2026-12-25":"Hari Krismas", "2027-01-01":"Tahun Baru", "2027-02-01":"Hari Wilayah Persekutuan", "2027-02-06":"Tahun Baru Cina", "2027-02-07":"Tahun Baru Cina", "2027-05-01":"Hari Pekerja", "2027-08-31":"Hari Kebangsaan", "2027-09-16":"Hari Malaysia", "2027-12-25":"Hari Krismas" };
+  /* Harga dummy (akan diganti dengan data sistem NEST) */
+  const RATES = { wd: 450, we: 550, hol: 650 };
+  const dayKind = d => HOL[ymd(d)] ? "hol" : ([5, 6, 0].includes(d.getDay()) ? "we" : "wd");
   const cal = { start: null, end: null, pick: "in", view: new Date(t0.getFullYear(), t0.getMonth(), 1) };
   const ov = $("#calOv");
   const calRender = () => {
@@ -586,11 +602,12 @@ body.has-stuck .subnav{top:var(--navh,70px)}
         if (d < t0) c.push("past");
         if (bk) c.push("booked");
         if (HOL[key]) c.push("holiday");
+        c.push("k-" + dayKind(d));
         if (tm === +t0) c.push("today");
         if (cal.start && tm === +cal.start) c.push("start");
         if (cal.end && tm === +cal.end) c.push("end");
         if (cal.start && cal.end && d > cal.start && d < cal.end) c.push("range");
-        h += `<button type="button" class="${c.join(" ")}" data-d="${key}" ${d < t0 || bk ? "disabled" : ""} title="${bk ? t("lgBk") : (HOL[key] || "")}">${pad(d.getDate())}</button>`;
+        h += `<button type="button" class="${c.join(" ")}" data-d="${key}" ${d < t0 || bk ? "disabled" : ""} title="${bk ? t("lgBk") : (HOL[key] || "")}">${pad(d.getDate())}${d < t0 || bk ? "" : `<small>${RATES[dayKind(d)]}</small>`}</button>`;
       }
       h += "</div></div>";
     }
@@ -601,7 +618,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
     cal.view = new Date(cal.start.getFullYear(), cal.start.getMonth(), 1);
     calRender(); ov.classList.add("open"); ov.setAttribute("aria-hidden", "false");
   };
-  window.NEST = { BOOKED, HOL, ymd, parse, openCal: calOpen, t, lang: () => lang };
+  window.NEST = { BOOKED, HOL, RATES, dayKind, ymd, parse, openCal: calOpen, t, lang: () => lang };
   const calClose = () => { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); };
   const calApply = () => {
     if (!(cal.start && cal.end)) return;
