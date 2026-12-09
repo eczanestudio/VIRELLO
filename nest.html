@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEST — Homestay Management Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--green:#193A32;--gold:#C9A96A;--sand:#E8DCCB;--teal:#2F6F73;--ivory:#F8F6F1;--line:rgba(201,169,106,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;color:var(--ivory);background:var(--green)}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;
+  background:url("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(25,58,50,.55),rgba(20,30,26,.6))}
+.hero>*{position:relative}
+.topbar{display:flex;justify-content:space-between;padding:20px 90px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(248,246,241,.2)}
+.topbar div{display:flex;gap:26px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:36px 90px}
+.left{display:flex;align-items:center;gap:40px}
+.burger{width:36px;display:grid;gap:6px;cursor:pointer}.burger span{height:1.5px;background:var(--ivory)}
+.menu a{color:var(--ivory);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1px;margin-right:30px;padding-bottom:6px}
+.menu a.active{border-bottom:1.5px solid var(--ivory)}
+.menu a::after{content:" ⌄";font-size:11px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivory)}
+.logo svg{width:34px;height:34px}
+.logo b{font-family:Montserrat;font-weight:600;font-size:28px;letter-spacing:7px}
+.logo small{display:block;font-size:8px;letter-spacing:3px;color:var(--gold);margin-top:2px}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:50px;font-size:14px}
+.btn{border:1px solid var(--ivory);color:var(--ivory);background:none;padding:13px 24px;font:500 14px Montserrat;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 120px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.3;margin:28px 0 50px;text-transform:uppercase}
+h1 em{font-style:italic;color:var(--gold);text-transform:none}
+.booking{display:grid;grid-template-columns:repeat(4,1fr);width:min(1000px,100%);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:rgba(25,58,50,.25)}
+.field{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;border-right:1px solid var(--line);font-size:15px}
+.field span{font-size:13px;font-weight:500}.field span::after{content:"  ⌄";color:var(--sand)}
+.booking button{background:none;border:0;color:var(--ivory);font:500 15px Montserrat;cursor:pointer}
+.booking button:hover{background:var(--gold);color:var(--green)}
+@media(max-width:900px){
+ .topbar,.menu,.right .btn{display:none}
+ nav{padding:30px}.right{gap:0}.logo b{font-size:22px}
+ .booking{grid-template-columns:1fr;width:min(320px,100%)}
+ .field{border-right:0;border-bottom:1px solid var(--line)}.booking button{padding:18px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="topbar">
+    <span>Jalan Ampang, 50450 Kuala Lumpur, Malaysia</span>
+    <div><span>Tel: +60 3 2161 8888</span><span>Faks: +60 3 2161 8899</span><span>booking@nest.my</span></div>
+  </div>
+  <nav>
+    <div class="left">
+      <div class="burger"><span></span><span></span></div>
+      <div class="menu"><a href="#" class="active">Home</a><a href="#">Rooms</a><a href="#">Pages</a></div>
+    </div>
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40"><rect x="3" y="4" width="11" height="32" rx="5.5" fill="#C9A96A"/><path d="M8 9 L32 31" stroke="#F8F6F1" stroke-width="11" stroke-linecap="round"/><circle cx="31.5" cy="30.5" r="5.5" fill="#F8F6F1"/><rect x="26" y="4" width="11" height="20" rx="5.5" fill="#F8F6F1"/></svg>
+      <div><b>NEST</b><small>STAY SMART · HOST BETTER</small></div>
+    </a>
+    <div class="right"><span>EN / BM</span><button class="btn">Check Availability</button></div>
+  </nav>
+  <div class="content">
+    <p class="eyebrow">Selamat datang ke NEST, platform pengurusan homestay pintar</p>
+    <h1>Your Next Boutique<br>Homestay</h1>
+    <form class="booking" onsubmit="event.preventDefault()">
+      <label class="field">Check In <span>2026-12-08</span></label>
+      <label class="field">Check Out <span>2026-12-09</span></label>
+      <label class="field">Guests <span>1 Adult, 0 Children</span></label>
+      <button>Check Availability</button>
+    </form>
+  </div>
+</section>
+</body>
+</html>
