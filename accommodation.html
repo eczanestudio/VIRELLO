@@ -538,6 +538,9 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 .hero .content,.hero.page .content{justify-content:flex-start;padding-top:max(50px,calc(50vh - 320px));padding-bottom:90px}
 .hero.page h1{margin:26px 0 18px}
 @media (max-width:760px){.hero .content,.hero.page .content{padding-top:max(40px,calc(50vh - 300px))}}
+/* no topbar on inner pages: keep titles aligned with Home */
+.hero.page .content{padding-top:calc(max(50px,calc(50vh - 320px)) + var(--tbh,58px))}
+@media (max-width:1024px){.hero.page .content{padding-top:max(40px,calc(50vh - 300px))}}
 </style>
 </head>
 <body>
@@ -550,14 +553,6 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 </aside>
 
 <section class="hero page acc">
-  <div class="topbar">
-    <span>1250 West 6th Ave, New York, NY 10036, United States</span>
-    <div class="info">
-      <a href="tel:+12125556688">Tel: +1 212 555 6688</a>
-      <span>Fax: +1 212 555 6699</span>
-      <a href="mailto:booking@nest.com">Booking@nest.com</a>
-    </div>
-  </div>
 
   <header class="nav">
     <div class="nav-left">
