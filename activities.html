@@ -240,7 +240,7 @@ body{background:var(--bg)}
 /* ---------- INNER PAGES ---------- */
 .hero.page{min-height:78vh}
 .hero.page .content{padding-bottom:90px}
-.hero.page h1{margin:22px 0 18px}
+.hero.page h1{margin:26px 0 18px}
 .hero.page .sub-line{font-size:18px;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:46px;max-width:620px}
 .wrapc{max-width:1300px;margin:0 auto;padding:0 20px}
 .lead-sec{padding:120px 20px 70px;text-align:center}
@@ -343,6 +343,11 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 .st5 i,.rating .fa-star,.stars-g i{color:#E2B887;font-size:12px;margin-right:2px}
 .a-card .ph{position:relative;display:grid;place-items:center}.act-ico{font-size:46px;color:rgba(255,255,255,.85)}
 .act-note{max-width:900px;margin:0 auto 90px;padding:22px 26px;border:1px solid rgba(197,164,126,.4);display:flex;gap:16px;align-items:flex-start;color:#cfc7bb;font-size:14px;line-height:1.7}.act-note i{color:#E2B887;font-size:20px;margin-top:3px}@media(max-width:700px){.act-note{margin:0 18px 60px}}
+/* ---------- UNIFIED HERO (same height & title position on every page) ---------- */
+.hero,.hero.page,.hero.acc{min-height:100vh;min-height:100svh}
+.hero .content,.hero.page .content{justify-content:flex-start;padding-top:max(50px,calc(50vh - 320px));padding-bottom:90px}
+.hero.page h1{margin:26px 0 18px}
+@media (max-width:760px){.hero .content,.hero.page .content{padding-top:max(40px,calc(50vh - 300px))}}
 </style>
 </head>
 <body>
