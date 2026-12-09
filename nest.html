@@ -143,7 +143,7 @@ body.drawer-open .drawer{transform:none}
 .cal-d:disabled{background:rgba(120,104,90,.35);color:rgba(243,230,212,.35);cursor:default}
 .cal-d.other{visibility:hidden}
 .cal-d.range{background:#E2B887;color:#2b2118}
-.cal-d.start,.cal-d.end{background:#FBEAD2;color:#2b2118;box-shadow:0 0 0 2px #FBEAD2,0 0 0 3px #E2B887}
+.cal-d.start,.cal-d.end{background:#E2B887;color:#2b2118;font-weight:600}
 .cal-d.today:not(.start):not(.end){outline:1px solid #E2B887;outline-offset:-1px}
 .cal-legend{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:28px;font-size:13px;color:rgba(243,230,212,.85)}
 .cal-legend span{display:flex;align-items:center;gap:9px}.cal-legend em{font-style:normal}
@@ -500,8 +500,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
     <div class="cal-months" id="calMonths"></div>
     <div class="cal-legend">
       <span><i class="lg-av"></i><em data-i18n="lgAv">Available</em></span>
-      <span><i class="lg-sel"></i><em data-i18n="lgSel">Check-in / Check-out</em></span>
-      <span><i class="lg-stay"></i><em data-i18n="lgStay">Your stay</em></span>
+      <span><i class="lg-stay"></i><em data-i18n="lgStay">Selected dates</em></span>
       <span><i class="lg-hol"></i><em data-i18n="lgHol">Public holiday</em></span>
       <span><i class="lg-bk"></i><em data-i18n="lgBk">Fully booked</em></span>
       <span><i class="lg-na"></i><em data-i18n="lgNa">Unavailable</em></span>
@@ -523,8 +522,8 @@ body.has-stuck .subnav{top:var(--navh,70px)}
 
   /* ---- i18n ---- */
   const T = {
-    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Your stay",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
-    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tempoh menginap",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
+    en:{eyebrow:"Welcome to HOMESTAY RAISYA, boutique homestays crafted for comfort",title:"Your Next Boutique<br>Homestay",tagline:"Memories That Last Forever.",in:"Check In",out:"Check Out",guests:"Guests",check:"Book Now",adults:"Adults",children:"Children",adult:"Adult",adultP:"Adults",child:"Child",childP:"Children",ok:"Searching availability for",adultsH:"Age 13+",childrenH:"Age 2–12",lgAv:"Available",lgSel:"Check-in / Check-out",lgStay:"Selected dates",lgHol:"Public holiday",lgBk:"Fully booked",lgNa:"Unavailable",clash:"Your stay includes fully booked dates. Please choose other dates.",done:"Done",pickIn:"Select your check-in date",pickOut:"Select your check-out date",bad:"Check-out must be after check-in."},
+    bm:{eyebrow:"Selamat datang ke HOMESTAY RAISYA, homestay butik yang direka untuk keselesaan.",title:"Satu Ruang, Seribu Cerita.",tagline:"Kenangan yang Kekal Selamanya.",in:"Daftar Masuk",out:"Daftar Keluar",guests:"Tetamu",check:"Tempah Sekarang",adults:"Dewasa",children:"Kanak-kanak",adult:"Dewasa",adultP:"Dewasa",child:"Kanak-kanak",childP:"Kanak-kanak",ok:"Menyemak kekosongan untuk",adultsH:"Umur 13 ke atas",childrenH:"Umur 2–12",lgAv:"Tersedia",lgSel:"Daftar masuk / keluar",lgStay:"Tarikh pilihan",lgHol:"Cuti umum",lgBk:"Penuh ditempah",lgNa:"Tidak tersedia",clash:"Tempoh menginap merangkumi tarikh yang penuh. Sila pilih tarikh lain.",done:"Selesai",pickIn:"Pilih tarikh daftar masuk",pickOut:"Pilih tarikh daftar keluar",bad:"Tarikh keluar mesti selepas tarikh masuk."}
   };
   let lang = "en";
   const t = k => T[lang][k];
