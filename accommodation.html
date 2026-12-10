@@ -565,6 +565,8 @@ body.no-sticky{--navh:0px}
 .topbar .tb-mail{text-transform:none;letter-spacing:1px}
 .topbar .fa-whatsapp,.topbar .tb-ico{font-size:14px;color:var(--gold);margin-right:6px;vertical-align:-1px}
 .topbar .tb-ico{font-size:13px}
+#guestTxt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;font-size:13px;text-align:right;white-space:nowrap}
+#guestTxt .sep{display:none}
 </style>
 </head>
 <body class="no-sticky">
@@ -895,7 +897,7 @@ body.no-sticky{--navh:0px}
   renderGuests = () => {
     $("#adultsN").textContent = g.adults; $("#childrenN").textContent = g.children;
     pop.querySelectorAll("[data-g]").forEach(b => { const v = g[b.dataset.g], min = b.dataset.g === "adults" ? 1 : 0; b.disabled = +b.dataset.d < 0 ? v <= min : v >= 10; });
-    $("#guestTxt").textContent = `${g.adults} ${g.adults > 1 ? t("adultP") : t("adult")}, ${g.children} ${g.children === 1 ? t("child") : t("childP")}`;
+    $("#guestTxt").innerHTML = `<span>${g.adults} ${g.adults > 1 ? t("adultP") : t("adult")}</span><span class="sep">, </span><span>${g.children} ${g.children === 1 ? t("child") : t("childP")}</span>`;
   };
   $("#guestsField").addEventListener("click", e => { if (pop.contains(e.target)) return;
     pop.classList.remove("up"); pop.classList.toggle("open");
