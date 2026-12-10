@@ -22,11 +22,10 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;
-  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama; jika tiada, gambar kedua digunakan */
+  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama */
   background:
     linear-gradient(rgba(38,28,20,.55),rgba(38,28,20,.55)),
-    url("bg.jpg") center/cover no-repeat,
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=80") center/cover no-repeat;
+    url("bg.jpg") center/cover no-repeat;
   background-color:#3a2e24}
 
 /* top bar */
@@ -364,6 +363,7 @@ body.no-sticky{--navh:0px}
 .topbar .tb-mail{text-transform:none;letter-spacing:1px}
 .topbar .fa-whatsapp,.topbar .tb-ico{font-size:14px;color:var(--gold);margin-right:6px;vertical-align:-1px}
 .topbar .tb-ico{font-size:13px}
+.powered{font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.7)}.powered b{color:var(--gold);font-weight:500;letter-spacing:1.5px}
 </style>
 </head>
 <body class="no-sticky">
@@ -437,14 +437,14 @@ body.no-sticky{--navh:0px}
 
 <section class="split">
   <div class="l reveal"><p class="kicker">Our Location</p><h3 class="h3">Getting Here</h3><p class="p">Homestay Raisya<br>358471, Jalan Mutiara 4, Desa Pengkalan Mutiara, 31500 Lahat, Perak<br>WhatsApp: +6010-213 6637<br>Email: homestayraisya@gmail.com</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Jalan+Mutiara+4+Desa+Pengkalan+Mutiara+31500+Lahat+Perak" target="_blank" rel="noopener" class="btn-line">Get Directions</a></div>
-  <div class="r reveal"><p class="kicker">Book A Room</p><h3 class="h3">Spend Your Time With Us</h3><p class="p">Everything at Homestay Raisya is designed to make your family stay unforgettable.<br>WhatsApp: +6010-213 6637<br>Email: homestayraisya@gmail.com</p><a href="#" class="btn-line gold" onclick="event.preventDefault();document.querySelector('#booking').scrollIntoView({behavior:'smooth',block:'center'})">Reserve Your Stay</a></div>
+  <div class="r reveal"><p class="kicker">Book A Room</p><h3 class="h3">Spend Your Time With Us</h3><p class="p">Everything at Homestay Raisya is designed to make your family stay unforgettable.<br>WhatsApp: +6010-213 6637<br>Email: homestayraisya@gmail.com</p><a href="accommodation.html#availability" class="btn-line gold">Reserve Your Stay</a></div>
 </section>
 
 
 <footer class="footer">
   <div class="inner">
-    <span>© Copyright Nest Homestay Management Platform.</span>
-    <div class="pay"><i class="fab fa-cc-paypal" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-stripe" aria-hidden="true"></i></div>
+    <span>© Copyright Homestay Raisya. All rights reserved.</span>
+    <div class="powered"><span>Powered by:</span> <b>ECZANEstudio</b></div>
     <div class="social">Stay Connected:
       <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
       <a href="#" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
@@ -557,7 +557,7 @@ body.no-sticky{--navh:0px}
   addEventListener("hashchange", () => { const x = document.querySelector(`[data-filter="${location.hash.slice(1)}"]`); if (x) x.click(); });
 
   /* ---- enquire ---- */
-  document.querySelectorAll("[data-enq]").forEach(a => a.onclick = e => { e.preventDefault(); toast(`Enquiry for "${a.dataset.enq}" sent. Our host will contact you shortly.`); });
+  document.querySelectorAll("[data-enq]").forEach(a => a.onclick = e => { e.preventDefault(); toast(window.curLang && window.curLang() === "bm" ? `Pertanyaan untuk "${window.tr(a.dataset.enq)}" dihantar. Tuan rumah kami akan menghubungi anda tidak lama lagi.` : `Enquiry for "${a.dataset.enq}" sent. Our host will contact you shortly.`); });
 
   /* ---- newsletter ---- */
   $("#newsForm") && $("#newsForm").addEventListener("submit", e => {
@@ -593,6 +593,36 @@ body.no-sticky{--navh:0px}
   $("#burger").onclick = () => document.body.classList.add("drawer-open");
   document.querySelectorAll("[data-close]").forEach(el => el.onclick = () => document.body.classList.remove("drawer-open"));
   document.addEventListener("keydown", e => e.key === "Escape" && document.body.classList.remove("drawer-open"));
+})();
+</script>
+<script>window.BMD = {"Experiences Hosted By Homestay Raisya": "Pengalaman Oleh Homestay Raisya", "Make every day of your stay a story worth telling.": "Jadikan setiap hari penginapan anda kisah yang berharga.", "Things To Do": "Aktiviti Menarik", "Experiences For Every Guest": "Pengalaman Untuk Setiap Tetamu", "Add an activity to your stay. Tell us your dates and group size, and our host will arrange everything for you.": "Tambah aktiviti pada penginapan anda. Beritahu kami tarikh dan saiz kumpulan, dan tuan rumah kami akan uruskan semuanya.", "All": "Semua", "At The Homestay": "Di Homestay", "Outdoor": "Luar", "Family & Kids": "Keluarga & Kanak-kanak", "Food": "Makanan", "Nearby Places": "Tempat Berdekatan", "POPULAR": "POPULAR", "RECOMMENDED": "DISYORKAN", "BEST CHOICE": "PILIHAN TERBAIK", "BBQ Night Package": "Pakej Malam BBQ", "Charcoal grill, marinated chicken, satay and drinks for up to 10 people, set up in our garden.": "Pemanggang arang, ayam perap, satay dan minuman untuk sehingga 10 orang, disediakan di laman kami.", "From RM 250 / group": "Dari RM 250 / kumpulan", "Enquire Now": "Tanya Sekarang", "Food Experience": "Pengalaman Makanan", "Traditional Cooking Class": "Kelas Masakan Tradisional", "Learn to cook nasi lemak and kuih with a local mak cik, then enjoy what you made.": "Belajar memasak nasi lemak dan kuih bersama mak cik tempatan, kemudian nikmati hasil masakan anda.", "RM 60 / person · 3 hrs": "RM 60 / orang · 3 jam", "Outdoor & Adventure": "Luar & Pengembaraan", "River Kayaking": "Berkayak di Sungai", "Paddle through calm mangrove waters with a guide. Life jackets and gear included.": "Berkayak di perairan paya bakau yang tenang bersama pemandu. Jaket keselamatan dan peralatan disediakan.", "RM 80 / person · 2 hrs": "RM 80 / orang · 2 jam", "Kampung Cycling Tour": "Lawatan Berbasikal Kampung", "Ride through paddy fields and villages on our bicycles at sunrise.": "Berbasikal melalui sawah padi dan kampung pada waktu matahari terbit.", "RM 35 / person · 2 hrs": "RM 35 / orang · 2 jam", "Firefly Night Tour": "Lawatan Kelip-kelip", "A short boat ride to see thousands of fireflies light up the riverbank.": "Menaiki bot sebentar untuk melihat ribuan kelip-kelip menerangi tebing sungai.", "RM 45 / person · Nightly 8 PM": "RM 45 / orang · Setiap malam 8 malam", "Fishing Trip": "Trip Memancing", "Half-day fishing with a local fisherman. Rods and bait provided; we can grill your catch.": "Memancing separuh hari bersama nelayan tempatan. Joran dan umpan disediakan; kami boleh bakar hasil tangkapan anda.", "RM 120 / group · 4 hrs": "RM 120 / kumpulan · 4 jam", "Board Games & Karaoke Night": "Malam Permainan & Karaoke", "Karaoke set, board games and snacks for a fun night in with the whole family.": "Set karaoke, permainan papan dan snek untuk malam yang seronok bersama seluruh keluarga.", "RM 80 / night": "RM 80 / malam", "Night Market Walk": "Jalan-jalan Pasar Malam", "Our host takes you to the weekly pasar malam to taste local favourites.": "Tuan rumah kami bawa anda ke pasar malam mingguan untuk merasa juadah kegemaran tempatan.", "Free · Wednesdays 7 PM": "Percuma · Rabu 7 malam", "Discover More": "Ketahui Lagi", "10 min walk": "10 min berjalan", "5 min walk": "5 min berjalan", "City Art Museum": "Muzium Seni Bandar", "Explore modern and classic collections, with free guided tours every weekend.": "Terokai koleksi moden dan klasik, dengan lawatan berpandu percuma setiap hujung minggu.", "Central Park Walk": "Taman Rekreasi", "Wide lawns, quiet lakes and shaded trails, perfect for a morning jog or picnic.": "Padang luas, tasik tenang dan denai teduh, sesuai untuk joging pagi atau berkelah.", "Street Food Tour": "Lawatan Makanan Jalanan", "Taste the city through its markets and hidden food stalls with a local guide.": "Rasai bandar melalui pasar dan gerai makanan tersembunyi bersama pemandu tempatan.", "Every Fri & Sat · 6 PM": "Setiap Jum & Sab · 6 petang", "Night Light Festival": "Pesta Cahaya Malam", "Light installations, live music and pop-up stalls along the riverside.": "Instalasi cahaya, muzik langsung dan gerai di tepi sungai.", "Weekends · 8 PM": "Hujung minggu · 8 malam", "Heritage Walking Trail": "Denai Warisan", "Discover historic streets, old shophouses and the stories behind them.": "Terokai jalan bersejarah, rumah kedai lama dan kisah di sebaliknya.", "Daily · 9 AM": "Setiap hari · 9 pagi", "Rooftop Cocktail Evening": "Petang di Bumbung", "Sunset drinks with live acoustic music and views across the skyline.": "Minuman petang dengan muzik akustik langsung dan pemandangan bandar.", "Thursdays · 7 PM": "Khamis · 7 malam", "Prices are per booking and may change by season. Please book activities at least": "Harga adalah bagi setiap tempahan dan boleh berubah mengikut musim. Sila tempah aktiviti sekurang-kurangnya", "24 hours": "24 jam", "in advance. Outdoor activities depend on weather.": "lebih awal. Aktiviti luar bergantung pada cuaca."};</script>
+<script>
+/* ---- BM translation for page text (all pages) ---- */
+(() => {
+  const D = Object.assign({"Home": "Utama", "Accommodation": "Penginapan", "Activities": "Aktiviti", "About": "Tentang Kami", "Overview": "Gambaran", "Gallery": "Galeri", "Amenities": "Kemudahan", "Availability & Rates": "Kekosongan & Harga", "House Rules": "Peraturan Rumah", "Location": "Lokasi", "Reviews": "Ulasan", "Our Location": "Lokasi Kami", "Getting Here": "Cara Ke Sini", "Get Directions": "Dapatkan Arah", "Book A Room": "Tempah Penginapan", "Spend Your Time With Us": "Luangkan Masa Bersama Kami", "Everything at Homestay Raisya is designed to make your family stay unforgettable.": "Segala-galanya di Homestay Raisya direka untuk menjadikan percutian keluarga anda tidak dilupakan.", "Email: homestayraisya@gmail.com": "E-mel: homestayraisya@gmail.com", "Reserve Your Stay": "Tempah Sekarang", "© Copyright Homestay Raisya. All rights reserved.": "© Hak Cipta Homestay Raisya. Hak cipta terpelihara.", "Stay Connected:": "Ikuti Kami:", "Powered by:": "Dikuasakan oleh:"}, window.BMD || {});
+  const orig = new Map();
+  let cur = "en";
+  const skip = n => n.parentElement && n.parentElement.closest("script,style,svg,template,[data-i18n],[data-bm],.notr");
+  const walk = () => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      if (skip(n)) continue;
+      const raw = orig.has(n) ? orig.get(n) : n.nodeValue, k = raw.trim();
+      if (!orig.has(n)) { if (!D[k]) continue; orig.set(n, raw); }
+      n.nodeValue = cur === "bm" ? raw.replace(k, D[k]) : raw;
+    }
+    document.querySelectorAll("[data-ph-bm]").forEach(el => { if (el.dataset.phEn == null) el.dataset.phEn = el.placeholder; el.placeholder = cur === "bm" ? el.dataset.phBm : el.dataset.phEn; });
+  };
+  window.tr = s => (cur === "bm" && D[s]) || s;
+  window.curLang = () => cur;
+  window.retranslate = walk;
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    cur = b.dataset.lang; walk();
+    document.documentElement.lang = cur === "bm" ? "ms" : "en";
+    try { localStorage.setItem("nest-lang", cur); } catch (e) {}
+  }));
+  let saved = null; try { saved = localStorage.getItem("nest-lang"); } catch (e) {}
+  if (saved === "bm") { const b = document.querySelector('[data-lang="bm"]'); if (b) b.click(); }
 })();
 </script>
 </body>

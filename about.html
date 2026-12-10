@@ -22,11 +22,10 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;
-  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama; jika tiada, gambar kedua digunakan */
+  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama */
   background:
     linear-gradient(rgba(38,28,20,.55),rgba(38,28,20,.55)),
-    url("bg.jpg") center/cover no-repeat,
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=80") center/cover no-repeat;
+    url("bg.jpg") center/cover no-repeat;
   background-color:#3a2e24}
 
 /* top bar */
@@ -422,6 +421,7 @@ body.no-sticky{--navh:0px}
 .topbar .tb-mail{text-transform:none;letter-spacing:1px}
 .topbar .fa-whatsapp,.topbar .tb-ico{font-size:14px;color:var(--gold);margin-right:6px;vertical-align:-1px}
 .topbar .tb-ico{font-size:13px}
+.powered{font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.7)}.powered b{color:var(--gold);font-weight:500;letter-spacing:1.5px}
 </style>
 </head>
 <body class="no-sticky">
@@ -512,9 +512,9 @@ body.no-sticky{--navh:0px}
 
 <footer class="footer">
   <div class="inner">
-    <span data-bm="© Hak Cipta Nest Homestay Management Platform.">© Copyright Nest Homestay Management Platform.</span>
-    <div class="pay"><i class="fab fa-cc-paypal" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-stripe" aria-hidden="true"></i></div>
-    <div class="social"><span data-bm="Ikuti Kami:">Stay Connected:</span>
+    <span>© Copyright Homestay Raisya. All rights reserved.</span>
+    <div class="powered"><span>Powered by:</span> <b>ECZANEstudio</b></div>
+    <div class="social">Stay Connected:
       <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
       <a href="#" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
       <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p" aria-hidden="true"></i></a>
@@ -668,6 +668,36 @@ body.no-sticky{--navh:0px}
   $("#burger").onclick = () => document.body.classList.add("drawer-open");
   document.querySelectorAll("[data-close]").forEach(el => el.onclick = () => document.body.classList.remove("drawer-open"));
   document.addEventListener("keydown", e => e.key === "Escape" && document.body.classList.remove("drawer-open"));
+})();
+</script>
+
+<script>
+/* ---- BM translation for page text (all pages) ---- */
+(() => {
+  const D = Object.assign({"Home": "Utama", "Accommodation": "Penginapan", "Activities": "Aktiviti", "About": "Tentang Kami", "Overview": "Gambaran", "Gallery": "Galeri", "Amenities": "Kemudahan", "Availability & Rates": "Kekosongan & Harga", "House Rules": "Peraturan Rumah", "Location": "Lokasi", "Reviews": "Ulasan", "Our Location": "Lokasi Kami", "Getting Here": "Cara Ke Sini", "Get Directions": "Dapatkan Arah", "Book A Room": "Tempah Penginapan", "Spend Your Time With Us": "Luangkan Masa Bersama Kami", "Everything at Homestay Raisya is designed to make your family stay unforgettable.": "Segala-galanya di Homestay Raisya direka untuk menjadikan percutian keluarga anda tidak dilupakan.", "Email: homestayraisya@gmail.com": "E-mel: homestayraisya@gmail.com", "Reserve Your Stay": "Tempah Sekarang", "© Copyright Homestay Raisya. All rights reserved.": "© Hak Cipta Homestay Raisya. Hak cipta terpelihara.", "Stay Connected:": "Ikuti Kami:", "Powered by:": "Dikuasakan oleh:"}, window.BMD || {});
+  const orig = new Map();
+  let cur = "en";
+  const skip = n => n.parentElement && n.parentElement.closest("script,style,svg,template,[data-i18n],[data-bm],.notr");
+  const walk = () => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      if (skip(n)) continue;
+      const raw = orig.has(n) ? orig.get(n) : n.nodeValue, k = raw.trim();
+      if (!orig.has(n)) { if (!D[k]) continue; orig.set(n, raw); }
+      n.nodeValue = cur === "bm" ? raw.replace(k, D[k]) : raw;
+    }
+    document.querySelectorAll("[data-ph-bm]").forEach(el => { if (el.dataset.phEn == null) el.dataset.phEn = el.placeholder; el.placeholder = cur === "bm" ? el.dataset.phBm : el.dataset.phEn; });
+  };
+  window.tr = s => (cur === "bm" && D[s]) || s;
+  window.curLang = () => cur;
+  window.retranslate = walk;
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    cur = b.dataset.lang; walk();
+    document.documentElement.lang = cur === "bm" ? "ms" : "en";
+    try { localStorage.setItem("nest-lang", cur); } catch (e) {}
+  }));
+  let saved = null; try { saved = localStorage.getItem("nest-lang"); } catch (e) {}
+  if (saved === "bm") { const b = document.querySelector('[data-lang="bm"]'); if (b) b.click(); }
 })();
 </script>
 </body>

@@ -22,11 +22,10 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;
-  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama; jika tiada, gambar kedua digunakan */
+  /* Letak gambar sendiri sebagai bg.jpg di folder yang sama */
   background:
     linear-gradient(rgba(38,28,20,.55),rgba(38,28,20,.55)),
-    url("bg.jpg") center/cover no-repeat,
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=80") center/cover no-repeat;
+    url("bg.jpg") center/cover no-repeat;
   background-color:#3a2e24}
 
 /* top bar */
@@ -567,6 +566,14 @@ body.no-sticky{--navh:0px}
 .topbar .tb-ico{font-size:13px}
 #guestTxt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;font-size:13px;text-align:left;white-space:nowrap}
 #guestTxt .sep{display:none}
+.powered{font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.7)}.powered b{color:var(--gold);font-weight:500;letter-spacing:1.5px}
+.loc-card{display:grid;grid-template-columns:auto 1fr;gap:18px 20px;align-items:center;padding:28px;border:1px solid rgba(197,164,126,.3);background:radial-gradient(circle at 15% 20%,#3a2e24,#1a140f 75%)}
+.loc-card>i{font-size:40px;color:#E2B887}
+.loc-txt b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
+.loc-txt span{font-size:15px;line-height:1.7;color:var(--txt)}
+.loc-btns{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.loc-btns .btn-line{margin-top:0}
+.btn-gold{background:#E2B887;color:#2b2118;padding:13px 22px;font-size:15px;font-weight:500;display:inline-flex;gap:10px;align-items:center;transition:.2s}.btn-gold:hover{background:#FBEAD2}
+.near{margin-top:26px}
 </style>
 </head>
 <body class="no-sticky">
@@ -673,10 +680,8 @@ body.no-sticky{--navh:0px}
     <section class="acc-sec" id="location">
       <p class="kicker">Location</p>
       <h2 class="h3">Where you'll be</h2>
-      <div class="map"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="400" fill="#1d1b18"/><g stroke="#2c2924" stroke-width="18" fill="none"><path d="M-20 120h840M-20 290h840M180-20v440M520-20v440"/></g><g stroke="#3a352e" stroke-width="7" fill="none"><path d="M-20 205h840M350-20v440M650-20v440M60 -20l300 440"/></g><path d="M600 300c60-20 140-10 220 20v100H560z" fill="#1f2d2b"/><rect x="40" y="20" width="110" height="80" rx="4" fill="#26302a"/><rect x="560" y="140" width="70" height="50" rx="4" fill="#2a2621"/><rect x="380" y="220" width="120" height="50" rx="4" fill="#2a2621"/><rect x="200" y="300" width="130" height="80" rx="4" fill="#26302a"/></svg><div class="pin"><i class="fas fa-map-marker-alt"></i><span>Homestay Raisya</span></div></div>
-      <p class="p" style="margin-top:20px">Full address will be shared after booking is confirmed.</p>
-      <div class="near"><div><b>Town centre</b><span>5 min drive</span></div><div><b>Night market</b><span>8 min drive</span></div><div><b>Beach</b><span>12 min drive</span></div><div><b>Masjid</b><span>3 min walk</span></div><div><b>Supermarket</b><span>6 min drive</span></div><div><b>Airport</b><span>25 min drive</span></div><div><b>Hospital</b><span>10 min drive</span></div><div><b>Petrol station</b><span>4 min drive</span></div></div>
-      <a href="https://www.google.com/maps/search/Homestay+Raisya" class="btn-line sm">Get Directions</a>
+      <div class="loc-card"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><div class="loc-txt"><b>Homestay Raisya</b><span class="notr">358471, Jalan Mutiara 4, Desa Pengkalan Mutiara,<br>31500 Lahat, Perak</span></div><div class="loc-btns"><a class="btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=358471+Jalan+Mutiara+4+Desa+Pengkalan+Mutiara+31500+Lahat+Perak" target="_blank" rel="noopener"><i class="fas fa-map" aria-hidden="true"></i> Open in Google Maps</a><a class="btn-line sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=358471+Jalan+Mutiara+4+Desa+Pengkalan+Mutiara+31500+Lahat+Perak" target="_blank" rel="noopener">Get Directions</a></div></div>
+      <div class="near"><div><b>Town centre</b><span>5 min drive</span></div><div><b>Night market</b><span>8 min drive</span></div><div><b>Ipoh city centre</b><span>20 min drive</span></div><div><b>Masjid</b><span>3 min walk</span></div><div><b>Supermarket</b><span>6 min drive</span></div><div><b>Airport</b><span>25 min drive</span></div><div><b>Hospital</b><span>10 min drive</span></div><div><b>Petrol station</b><span>4 min drive</span></div></div>
     </section>
 
     <section class="acc-sec" id="reviews" style="border-bottom:0">
@@ -732,8 +737,8 @@ body.no-sticky{--navh:0px}
 
 <footer class="footer">
   <div class="inner">
-    <span>© Copyright Nest Homestay Management Platform.</span>
-    <div class="pay"><i class="fab fa-cc-paypal" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-stripe" aria-hidden="true"></i></div>
+    <span>© Copyright Homestay Raisya. All rights reserved.</span>
+    <div class="powered"><span>Powered by:</span> <b>ECZANEstudio</b></div>
     <div class="social">Stay Connected:
       <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
       <a href="#" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
@@ -1050,11 +1055,11 @@ body.no-sticky{--navh:0px}
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setTimeout(() => { av(); calc(); }, 0)));
 
   /* amenities toggle */
-  $("#amMore").onclick = () => { const g = $("#amGrid"); g.classList.toggle("all"); $("#amMore").textContent = g.classList.contains("all") ? "Show less" : "Show all " + g.children.length + " amenities"; };
+  $("#amMore").onclick = () => { const g = $("#amGrid"); g.classList.toggle("all"); $("#amMore").textContent = window.tr(g.classList.contains("all") ? "Show less" : "Show all " + g.children.length + " amenities"); };
 
   /* gallery lightbox */
   const G = [{n:"Living Room",i:0},{n:"Master Bedroom",i:1},{n:"Kitchen & Dining",i:2},{n:"Bedroom 2",i:3},{n:"Bathroom",i:4},{n:"Bedroom 3",i:5},{n:"Exterior & Garden",i:6}], T = $("#galT").content, lb = $("#lb"); let gi = 0;
-  const show = i => { gi = (i + G.length) % G.length; const f = $("#lbF"); f.innerHTML = ""; f.append(...T.querySelector(`[data-i="${gi}"]`).cloneNode(true).childNodes); $("#lbC").textContent = `${G[gi].n} · ${gi + 1} / ${G.length}`; };
+  const show = i => { gi = (i + G.length) % G.length; const f = $("#lbF"); f.innerHTML = ""; f.append(...T.querySelector(`[data-i="${gi}"]`).cloneNode(true).childNodes); $("#lbC").textContent = `${window.tr(G[gi].n)} · ${gi + 1} / ${G.length}`; };
   document.querySelectorAll(".gal [data-i]").forEach(b => b.onclick = () => { show(+b.dataset.i); lb.classList.add("open"); });
   $("#lbX").onclick = () => lb.classList.remove("open"); $("#lbP").onclick = () => show(gi - 1); $("#lbN").onclick = () => show(gi + 1);
   lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
@@ -1068,6 +1073,36 @@ body.no-sticky{--navh:0px}
   /* mobile bar */
   $("#mbBtn").onclick = () => $("#bkCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+</script>
+<script>window.BMD = {"A whole house just for you: four bedrooms, three bathrooms and plenty of space for family and friends.": "Sebuah rumah penuh untuk anda: empat bilik tidur, tiga bilik air dan ruang yang luas untuk keluarga dan rakan-rakan.", "Entire home": "Seluruh rumah", "Your private home away from home": "Rumah persendirian anda, jauh dari rumah", "· 32 reviews": "· 32 ulasan", "Bedrooms": "Bilik tidur", "Beds": "Katil", "Bathrooms": "Bilik air", "Guests recommended": "Tetamu disyorkan", "Homestay Raisya is a bright, fully furnished single-storey house in a quiet neighbourhood, made for families and groups who want to stay together. Cook together in the full kitchen, gather around the ten-seat dining table, and relax in the living room after a day out.": "Homestay Raisya ialah rumah setingkat yang terang dan berperabot lengkap di kawasan kejiranan yang tenang, sesuai untuk keluarga dan kumpulan yang mahu menginap bersama. Memasak bersama di dapur yang lengkap, berkumpul di meja makan sepuluh kerusi, dan berehat di ruang tamu selepas seharian di luar.", "Every bedroom is air-conditioned, fresh linen and towels are provided, and the house is cleaned before every stay. The whole house is yours: no shared spaces, no other guests.": "Setiap bilik tidur berhawa dingin, cadar dan tuala bersih disediakan, dan rumah dibersihkan sebelum setiap penginapan. Seluruh rumah milik anda: tiada ruang dikongsi, tiada tetamu lain.", "Bedroom 1 · Master": "Bilik 1 · Utama", "1 King bed · attached bathroom": "1 katil King · bilik air dalam", "Bedroom 2": "Bilik 2", "1 Queen bed": "1 katil Queen", "Bedroom 3": "Bilik 3", "Bedroom 4": "Bilik 4", "1 Single bed · extra mattress available": "1 katil bujang · tilam tambahan disediakan", "Take a look inside": "Lihat ke dalam", "Living Room": "Ruang Tamu", "Master Bedroom": "Bilik Tidur Utama", "Kitchen & Dining": "Dapur & Ruang Makan", "Bathroom": "Bilik Air", "+2 photos": "+2 gambar", "What this home offers": "Apa yang ditawarkan", "Fast Wi-Fi": "Wi-Fi laju", "Air-conditioning in all rooms": "Penghawa dingin di semua bilik", "Full kitchen": "Dapur lengkap", "Smart TV & Netflix": "Smart TV & Netflix", "Washing machine": "Mesin basuh", "Free parking (3 cars)": "Parkir percuma (3 kereta)", "Water heater": "Pemanas air", "BBQ area": "Kawasan BBQ", "Fresh towels & linen": "Tuala & cadar bersih", "Iron & ironing board": "Seterika & papan seterika", "Hair dryer": "Pengering rambut", "Prayer mats & Qibla direction": "Sejadah & arah kiblat", "Refrigerator": "Peti sejuk", "Microwave": "Ketuhar gelombang mikro", "Dining table for 10": "Meja makan untuk 10 orang", "Children's play area": "Kawasan permainan kanak-kanak", "CCTV at entrance": "CCTV di pintu masuk", "First aid kit": "Kit pertolongan cemas", "Show all 18 amenities": "Lihat semua 18 kemudahan", "Show less": "Tunjuk kurang", "Choose your dates": "Pilih tarikh anda", "Weekday": "Hari biasa", "Mon – Thu, per night": "Isn – Kha, semalam", "Weekend": "Hujung minggu", "Fri – Sun, per night": "Jum – Ahd, semalam", "Public & school holidays": "Cuti umum & sekolah", "Per night · min. 2 nights": "Semalam · min. 2 malam", "Cleaning fee": "Caj pembersihan", "/ stay": "/ penginapan", "Security deposit": "Deposit keselamatan", "(refundable)": "(dipulangkan)", "Extra mattress": "Tilam tambahan", "Free": "Percuma", "Available": "Tersedia", "Public holiday": "Cuti umum", "Booked": "Ditempah", "Unavailable": "Tidak tersedia", "Tap any available date to start your booking. Rates shown are sample prices.": "Tekan mana-mana tarikh yang tersedia untuk mula menempah. Harga yang dipaparkan ialah harga contoh.", "Good to know before you stay": "Perkara penting sebelum menginap", "Check-in": "Daftar masuk", "From 3:00 PM": "Dari 3:00 petang", "Check-out": "Daftar keluar", "Before 12:00 PM": "Sebelum 12:00 tengah hari", "No smoking": "Dilarang merokok", "Inside the house": "Di dalam rumah", "No pets": "Tiada haiwan peliharaan", "Sorry, pets are not allowed": "Maaf, haiwan peliharaan tidak dibenarkan", "Quiet hours": "Waktu senyap", "11:00 PM – 7:00 AM": "11:00 malam – 7:00 pagi", "No parties or events": "Tiada parti atau majlis", "Without prior approval": "Tanpa kebenaran terlebih dahulu", "Muslim-friendly": "Mesra Muslim", "No alcohol or pork on the premises": "Tiada arak atau babi di premis", "Keep the house tidy": "Jaga kebersihan rumah", "Please wash used dishes before leaving": "Sila basuh pinggan mangkuk sebelum keluar", "Cancellation policy:": "Polisi pembatalan:", "free cancellation up to 7 days before check-in. 50% refund between 7 days and 48 hours before check-in. No refund within 48 hours.": "pembatalan percuma sehingga 7 hari sebelum daftar masuk. Bayaran balik 50% antara 7 hari hingga 48 jam sebelum daftar masuk. Tiada bayaran balik dalam tempoh 48 jam.", "Security deposit:": "Deposit keselamatan:", "RM 200, refunded within 3 working days after check-out if there is no damage.": "RM 200, dipulangkan dalam 3 hari bekerja selepas daftar keluar jika tiada kerosakan.", "Where you'll be": "Lokasi anda", "Open in Google Maps": "Buka di Google Maps", "Town centre": "Pusat bandar", "5 min drive": "5 min memandu", "Night market": "Pasar malam", "8 min drive": "8 min memandu", "Ipoh city centre": "Pusat bandar Ipoh", "20 min drive": "20 min memandu", "Masjid": "Masjid", "3 min walk": "3 min berjalan", "Supermarket": "Pasar raya", "6 min drive": "6 min memandu", "Airport": "Lapangan terbang", "25 min drive": "25 min memandu", "Hospital": "Hospital", "10 min drive": "10 min memandu", "Petrol station": "Stesen minyak", "4 min drive": "4 min memandu", "What guests say": "Kata tetamu", "Cleanliness": "Kebersihan", "Value": "Nilai", "Communication": "Komunikasi", "Comfort": "Keselesaan", "Family trip · Nov 2026": "Percutian keluarga · Nov 2026", "Weekend stay · Oct 2026": "Hujung minggu · Okt 2026", "Holiday · Sep 2026": "Cuti · Sep 2026", "Business trip · Aug 2026": "Urusan kerja · Ogos 2026", "Spacious, very clean and the kitchen had everything we needed. Perfect for our family of nine. The host replied quickly to every question.": "Luas, sangat bersih dan dapurnya lengkap. Sesuai untuk keluarga kami seramai sembilan orang. Tuan rumah cepat membalas setiap soalan.", "Great location, close to the masjid and food stalls. Parking fits three cars, which was a big plus for our group.": "Lokasi yang baik, dekat dengan masjid dan gerai makan. Parkir muat tiga kereta, sangat membantu kumpulan kami.", "Beds were comfortable and the air-conditioning worked well in every room. Kids loved the play area. Would book again.": "Katil selesa dan penghawa dingin berfungsi baik di setiap bilik. Anak-anak suka kawasan permainan. Akan tempah lagi.", "Quiet neighbourhood and fast Wi-Fi, so I could work comfortably. Check-in was easy with clear instructions.": "Kejiranan yang tenang dan Wi-Fi laju, jadi saya boleh bekerja dengan selesa. Daftar masuk mudah dengan arahan yang jelas.", "Sample reviews for layout preview.": "Ulasan contoh untuk pratonton reka letak.", "/ night": "/ malam", "From · weekday rate · entire house": "Dari · harga hari biasa · seluruh rumah", "You won't be charged yet": "Anda belum dicaj lagi", "per night": "semalam", "Weekend (Fri–Sun)": "Hujung minggu (Jum–Ahd)"};</script>
+<script>
+/* ---- BM translation for page text (all pages) ---- */
+(() => {
+  const D = Object.assign({"Home": "Utama", "Accommodation": "Penginapan", "Activities": "Aktiviti", "About": "Tentang Kami", "Overview": "Gambaran", "Gallery": "Galeri", "Amenities": "Kemudahan", "Availability & Rates": "Kekosongan & Harga", "House Rules": "Peraturan Rumah", "Location": "Lokasi", "Reviews": "Ulasan", "Our Location": "Lokasi Kami", "Getting Here": "Cara Ke Sini", "Get Directions": "Dapatkan Arah", "Book A Room": "Tempah Penginapan", "Spend Your Time With Us": "Luangkan Masa Bersama Kami", "Everything at Homestay Raisya is designed to make your family stay unforgettable.": "Segala-galanya di Homestay Raisya direka untuk menjadikan percutian keluarga anda tidak dilupakan.", "Email: homestayraisya@gmail.com": "E-mel: homestayraisya@gmail.com", "Reserve Your Stay": "Tempah Sekarang", "© Copyright Homestay Raisya. All rights reserved.": "© Hak Cipta Homestay Raisya. Hak cipta terpelihara.", "Stay Connected:": "Ikuti Kami:", "Powered by:": "Dikuasakan oleh:"}, window.BMD || {});
+  const orig = new Map();
+  let cur = "en";
+  const skip = n => n.parentElement && n.parentElement.closest("script,style,svg,template,[data-i18n],[data-bm],.notr");
+  const walk = () => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      if (skip(n)) continue;
+      const raw = orig.has(n) ? orig.get(n) : n.nodeValue, k = raw.trim();
+      if (!orig.has(n)) { if (!D[k]) continue; orig.set(n, raw); }
+      n.nodeValue = cur === "bm" ? raw.replace(k, D[k]) : raw;
+    }
+    document.querySelectorAll("[data-ph-bm]").forEach(el => { if (el.dataset.phEn == null) el.dataset.phEn = el.placeholder; el.placeholder = cur === "bm" ? el.dataset.phBm : el.dataset.phEn; });
+  };
+  window.tr = s => (cur === "bm" && D[s]) || s;
+  window.curLang = () => cur;
+  window.retranslate = walk;
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    cur = b.dataset.lang; walk();
+    document.documentElement.lang = cur === "bm" ? "ms" : "en";
+    try { localStorage.setItem("nest-lang", cur); } catch (e) {}
+  }));
+  let saved = null; try { saved = localStorage.getItem("nest-lang"); } catch (e) {}
+  if (saved === "bm") { const b = document.querySelector('[data-lang="bm"]'); if (b) b.click(); }
+})();
 </script>
 </body>
 </html>
