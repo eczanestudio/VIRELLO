@@ -680,7 +680,7 @@ body.has-stuck .subnav{top:var(--navh,70px)}
   const check = e => {
     e && e.preventDefault();
     if (co.value <= ci.value) return toast(t("bad"));
-    toast(`${t("ok")} ${ci.value} → ${co.value}, ${$("#guestTxt").textContent}`);
+    location.href = "checkout.html?" + new URLSearchParams({ in: ci.value, out: co.value, a: g.adults, c: g.children });
   };
   $("#booking").addEventListener("submit", check);
   }
